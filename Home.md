@@ -30,7 +30,7 @@ The base node in SandboxScene has a script `res://Scripts/GameScene.gd` and take
 
 ### Tweaking Gameplay Parameters
 
-Towards the end of Constants.gd, you'll see several constants that affect gameplay mechanics.
+Towards the end of `Constants.gd`, you'll see several constants that affect gameplay mechanics.
 * `UNIT_TYPE_MOVE_SPEEDS`, `UNIT_TYPE_JUMP_SPEEDS`, `GRAVITY`, and `MAX_FALL_SPEED` are pretty self-explanatory
 * `SCALE_FACTOR` refers just to the stage elements and player sprites now, but this constant comes in handy if there's anything else you want to scale visually
 * `GRID_SIZE` is the length of one map unit in pixels, i.e. the length/width of your stage tiles (pre-scaling)
