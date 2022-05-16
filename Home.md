@@ -10,11 +10,11 @@ If you run the project straight out of the box, you can control the player throu
 
 ## Understanding the Assets
 
-`res://Scenes/SandboxScene.tscn` contains a TileMap `Stage` where the building blocks of a level are assembled. You can find the TileMap used here in `res://Tilesets/TestTileSet.tres`.
+`res://Scenes/SandboxScene.tscn` contains a TileMap _Stage_ where the building blocks of a level are assembled. You can find the TileMap used here in `res://Tilesets/TestTileSet.tres`.
 
-SandboxScene's `Player` node is an instance of `res://Units/Player.tscn`. Player has a script that inherits from `res://Scripts/Unit.gd`.
+SandboxScene's _Player_ node is an instance of `res://Units/Player.tscn`. _Player_ has a script that inherits from `res://Scripts/Unit.gd`.
 
-The base node in SandboxScene has a script `res://Scripts/GameScene.gd` and takes a string parameter `tile_set_name`. Here, it is set to "TestTileSet", but you can call it whatever you want as long as it is configured under the same name in `res://Scripts/Constants.gd`.
+The base node in _SandboxScene_ has a script `res://Scripts/GameScene.gd` and takes a string parameter `tile_set_name`. Here, it is set to "TestTileSet", but you can call it whatever you want as long as it is configured under the same name in `res://Scripts/Constants.gd`.
 
 ### Mapping Stage Element Types to TileSet Elements
 
@@ -36,3 +36,12 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 * `GRID_SIZE` is the length of one map unit in pixels, i.e. the length/width of your stage tiles (pre-scaling)
 * `ACCELERATION` refers to how quickly units pick up speed or slow down as they move
 * `QUANTUM_DIST` is not really specific to game mechanics and you can choose to ignore it. Basically, there's always a small distance between a player's collision checking points (its hitbox, if you will) and any given collidable surface in the stage. For example, there shouldn't be a situation where the player's feet occupy the same point in world space as the floor they are touching, to avoid complicating things. `QUANTUM_DIST` needs to be small enough to not be noticeable during gameplay.
+
+## Making a Custom Level
+
+* If you're using a custom tile set, save it in `res://Tile Sets/`.
+> * In `res://Scripts/Constants.gd`, make a new entry in the `TileSetMapElems` dictionary for your custom tile set
+* Make a new scene and attach `res://Scripts/GameScene.gd`. Set the "Tile Set Name" property to the corresponding tile set name in `TileSetMapElems` in `Constants.gd`.
+* Make a TileMap child node to your root node. It must be named _Stage_. Build your tile map using the tile set corresponding to the `TileSetMapElems` entry referenced by "Tile Set Name". Note: only put stage elements into this tile map, no background elements, etc.
+* Add a player instance under your root node. (The corresponding boilerplate resource is `res://Units/Player.tscn`, unless you have a custom player scene.)
+* Add a _Camera2D_ object as a child of the player instance, which will be main camera. It must be named _Camera2D_.
