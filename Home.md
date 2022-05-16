@@ -48,5 +48,20 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 
 ## Making a Custom Unit
 
+A unit follows an archetype, which comes with its own archetype-specific properties, behaviors, and sprites.
+
 * `res://Units/` exists to house unit archetypes. In your custom unit scene root node (which should be a Node2D), attach your custom unit script from the `res://Scripts/Units/` directory. Like `Player.gd`, it should inherit from `res://Scripts/Unit.gd`. (If you're editing `res://Units/Player.tscn` itself, then you'd want to be editing `res://Scripts/Units/Player.gd`.)
-* > `Unit.gd` consumes an int parameter "Unit Type", which for _Player_ would be set to 0. If you're making a non-player unit, you'd need to define the unit type in `Constants.gd` and set this parameter to the int representing its `UnitType` enum value in `Constants.gd`.
+> * `Unit.gd` consumes an int parameter "Unit Type", which for _Player_ would be set to 0. If you're making a non-player unit, you'd need to define the unit type in `Constants.gd` and set this parameter to the int representing its `UnitType` enum value in `Constants.gd`.
+* The root node's children are the Sprites and AnimatedSprites that belong to this unit type. The next section includes a description of how to bind them to your custom unit type.
+
+### `UnitType` in 'Constants.gd'
+
+Making a new `UnitType` comes with its own set of housework. See below for the relevant 'Constants.gd' sections that allow you to configure a custom unit type.
+
+* `UnitType` - a list of different unit types. You'll need to add a new enum here.
+* `ActionType` - Add new actions as you see fit (for example, crouch, recoil, etc.). The pool of actions available for a given unit type is configured in `UNIT_TYPE_ACTIONS` .
+* 'UnitCondition' - every unit contains a set of conditions, which are defined here. Their default values are configured in `UNIT_TYPE_CONDITIONS`. Configure the default conditions for your custom unit type.
+> * A unit can only have one `CURRENT_ACTION` at any given point in time. The pool of current actions available for a given unit type is configured in `UNIT_TYPE_CURRENT_ACTIONS`.
+> * Likewise, units can only have one `MOVING_STATUS` at any given point in time. `UnitMovingStatus` is the pool of available moving statuses. By default, you only have `IDLE` and `MOVING`, but you can add more statuses, like dashing, if you want that feature.
+* `CURRENT_ACTION_TIMERS` is to configure durations for select `UnitCurrentAction`s (that have a timeout) per unit type. For now, it's only used to configure how long a player's jump command is recognized before gravity takes over and the player's `CURRENT_ACTION` automatically becomes `UnitCurrentAction.IDLE`.
+* `ENV_COLLIDERS`
