@@ -1,4 +1,5 @@
 ## Welcome to the KinematicallyReinterpretedImplementationNeedingGodotEngine wiki!
+(v1.0)
 
 Kinematically Reinterpreted Implementation Needing Godot Engine (KRINGE for short) is a platformer boilerplate that supports ramps and one-way platforms (known as "ledges" in the build).
 
