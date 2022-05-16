@@ -45,3 +45,8 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 * Make a TileMap child node to your root node. It must be named _Stage_. Build your tile map using the tile set corresponding to the `TileSetMapElems` entry referenced by "Tile Set Name". Note: only put stage elements into this tile map, no background elements, etc.
 * Add a player instance under your root node. (The corresponding boilerplate resource is `res://Units/Player.tscn`, unless you have a custom player scene.)
 * Add a _Camera2D_ object as a child of the player instance, which will be main camera. It must be named _Camera2D_.
+
+## Making a Custom Unit
+
+* `res://Units/` exists to house unit archetypes. In your custom unit scene root node (which should be a Node2D), attach your custom unit script from the `res://Scripts/Units/` directory. Like `Player.gd`, it should inherit from `res://Scripts/Unit.gd`. (If you're editing `res://Units/Player.tscn` itself, then you'd want to be editing `res://Scripts/Units/Player.gd`.)
+* > `Unit.gd` consumes an int parameter "Unit Type", which for _Player_ would be set to 0. If you're making a non-player unit, you'd need to define the unit type in `Constants.gd` and set this parameter to the int representing its `UnitType` enum value in `Constants.gd`.
