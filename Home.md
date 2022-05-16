@@ -69,5 +69,5 @@ Making a new `UnitType` comes with its own set of housework. See below for the r
 
 ## Known Bugs
 
-This might be hard to reproduce, but if you jump and land exactly at the corner where the floor meets a wall, you plow right through.
+This might be hard to reproduce, but if you jump and land exactly at the corner where the floor meets a wall (with directional influence), you plow right through.
 Feel free to look into the issue and apply a custom fix...!
