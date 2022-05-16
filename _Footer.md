@@ -1,10 +1,7 @@
-Contact me:
+## Contact me:
 ***
-
-Twitter - @kurantoB
-***
-
-Discord - on demand
+* Twitter - @kurantoB
+* Discord - on demand
 ***
 
 https://kurantob.itch.io
