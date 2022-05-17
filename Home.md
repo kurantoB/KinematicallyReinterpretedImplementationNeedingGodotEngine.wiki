@@ -83,7 +83,7 @@ Let's take a look at how one simple action is propagated through the game logic,
 2. In this frame, the player's input for jumping (Z key) is registered.
 3. `_process(delta)` is called from `res://Scripts/GameScene.gd`.
 4. Player input is handled in `handle_player_input()` in `GameScene.gd`. 
-> * By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
+> By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
 5. 
 
 ## Known Bugs
