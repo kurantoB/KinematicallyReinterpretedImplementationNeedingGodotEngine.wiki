@@ -81,13 +81,15 @@ Let's take a look at how one simple action is propagated through the game logic,
 > * `IS_ON_GROUND` = `true`
 > * `MOVING_STATUS` = `IDLE` (This one condition isn't really relevant to our scenario, so we'll ignore it going forward.)
 2. In this frame, the player's input for jumping (Z key) is registered.
-3. `_process(delta)` is called from `res://Scripts/GameScene.gd`.
+3. `_process()` is called from `res://Scripts/GameScene.gd`.
 4. Player input is handled in `handle_player_input()` in `GameScene.gd`. 
 > By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
+> * The `actions` dictionary in `Unit.gd` is updated to have its `JUMP` action type mapped to `true`. In other words, we're setting the "jump" flag for this unit for this frame.
 > * `CURRENT_ACTION` is set to `JUMPING`
 > * `IS_ON_GROUND` is set to `false`
-> * There is one additional operation, which is setting the `just_jumped` field of `Unit.gd` to `true`. This field is to ensure that the game doesn't recognize any subsequent jump command until the player releases the jump key and presses it again the next time. (You don't want to have the player jump again upon contact with the ground despite not letting go of the key.)
-5. 
+> * There is one additional operation, which is setting the `just_jumped` field of `Unit.gd` to `true`. This field is to ensure that the game doesn't recognize any subsequent jump command until the player releases the jump key and presses it again the next time. (You don't want to have the player jump again upon contact with the ground despite not having released the key.)
+5. `process_unit()` in `Unit.gd` is called. Think of this method of the unit "declaring its intention." In other words, the movement speed is set according to the actions the unit is taking this frame, without taking the environment (i.e. the stage) into account just yet.
+> The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where 
 
 ## Known Bugs
 
