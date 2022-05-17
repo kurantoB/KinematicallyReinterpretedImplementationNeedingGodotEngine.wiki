@@ -92,7 +92,8 @@ Let's take a look at how one simple action is propagated through the game logic,
 > The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where we check each action type available for this unit type to see if the unit is taking the action this frame. Since we're jumping this frame, we have a function that handles it: `jump()`. This is a special case in that jumping is assumed to be universal across all unit types - any action that is specific to a particular unit type should be handled in said unit type's respective class.
 > * We update the unit's `v_speed` (vertical speed).
 > * We set the unit's sprite to the Sprite node indicated by the 0 array index of the "Jump" node list, as defined in `UnitSprites` in `Constants.gd`. In this case, it's the _Jump1_ node.
-6. 
+6. `interact()` in `StageEnvironment.gd` is called on the unit. Here, we take the unit, which already "declared its intention" via its updated movement speed, and apply gravity and collision calculations to it. The result is a new movement speed (which may or may not end up being the same.)
+> During the first frame of jumping, there isn't much in the way of collisions, so all we're doing is applying 1 frame's worth of gravity to the unit. The slight decrease in the unit's `v_speed` won't accumulate over the next few frames if the player keeps the jump key pressed down because the next `execute_actions()` calls would just set `v_speed` to whatever the jump value is again.
 
 ## Known Bugs
 
