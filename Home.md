@@ -11,15 +11,15 @@ If you run the project straight out of the box, you can control the player throu
 
 ## Understanding the Assets
 
-`res://Scenes/SandboxScene.tscn` contains a TileMap _Stage_ where the building blocks of a level are assembled. You can find the TileMap used here in `res://Tilesets/TestTileSet.tres`.
+`res://Scenes/SandboxScene.tscn` contains a TileMap _Stage_ where the building blocks of a level are assembled. The tile set used here is `res://Tilesets/TestTileSet.tres`.
 
 SandboxScene's _Player_ node is an instance of `res://Units/Player.tscn`. _Player_ has a script that inherits from `res://Scripts/Unit.gd`.
 
-The base node in _SandboxScene_ has a script `res://Scripts/GameScene.gd` and takes a string parameter `tile_set_name`. Here, it is set to "TestTileSet", but you can call it whatever you want as long as it is configured under the same name in `res://Scripts/Constants.gd`.
+The base node in `SandboxScene.tscn` has a script `res://Scripts/GameScene.gd` and takes a string parameter "Tile Set Name". Here, it is set to "TestTileSet", but you can call it whatever you want as long as it is configured under the same name in `res://Scripts/Constants.gd`.
 
 ### Mapping Stage Element Types to TileSet Elements
 
-`Constants.gd` contains a dictionary `TileSetMapElems` that maps each tile set name a to sub-dictionary that maps `MAP_ELEM_TYPES` to a list of tile indices (the value type returned by TileMap's `get_cellv`) of the tile set you're using. This dictionary is used to determine which stage element each specific tile in your tile map corresponds to. Here's a rundown of the different elements:
+`Constants.gd` contains a dictionary `TileSetMapElems` that maps each tile set name a to sub-dictionary that maps `MAP_ELEM_TYPES` to a list of tile indices (the value type returned by TileMap's `get_cellv()`) of the tile set you're using. This dictionary is used to determine which stage element each specific tile in your tile map corresponds to. Here's a rundown of the different elements:
 * `SQUARE` - collision box that takes up the full tile
 * `SLOPE_LEFT` - 1x1 ramp that spans one tile corner to corner, left-right incline
 * `SLOPE_RIGHT` - 1x1 ramp that spans one tile corner to corner, right-left incline
@@ -55,9 +55,9 @@ A unit follows an archetype, which comes with its own archetype-specific propert
 > * `Unit.gd` consumes an int parameter "Unit Type", which for _Player_ would be set to 0. If you're making a non-player unit, you'd need to define the unit type in `Constants.gd` and set this parameter to the int representing its `UnitType` enum value in `Constants.gd`.
 * The root node's children are the Sprites and AnimatedSprites that belong to this unit type. The next section includes a description of how to bind them to your custom unit type.
 
-### `UnitType` in 'Constants.gd'
+### `UnitType` in `Constants.gd`
 
-Making a new `UnitType` comes with its own set of housework. See below for the relevant 'Constants.gd' sections that allow you to configure a custom unit type.
+Making a new `UnitType` comes with its own set of housework. See below for the relevant `Constants.gd` sections that allow you to configure a custom unit type.
 
 * `UnitType` - a list of different unit types. You'll need to add a new enum here.
 * `ActionType` - Add new actions as you see fit (for example, crouch, recoil, etc.). The pool of actions available for a given unit type is configured in `UNIT_TYPE_ACTIONS` .
