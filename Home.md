@@ -89,7 +89,10 @@ Let's take a look at how one simple action is propagated through the game logic,
 > * `IS_ON_GROUND` is set to `false`
 > * There is one additional operation, which is setting the `just_jumped` field of `Unit.gd` to `true`. This field is to ensure that the game doesn't recognize any subsequent jump command until the player releases the jump key and presses it again the next time. (You don't want to have the player jump again upon contact with the ground despite not having released the key.)
 5. `process_unit()` in `Unit.gd` is called. Think of this method of the unit "declaring its intention." In other words, the movement speed is set according to the actions the unit is taking this frame, without taking the environment (i.e. the stage) into account just yet.
-> The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where 
+> The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where we check each action type available for this unit type to see if the unit is taking the action this frame. Since we're jumping this frame, we have a function that handles it: `jump()`. This is a special case in that jumping is assumed to be universal across all unit types - any action that is specific to a particular unit type should be handled in said unit type's respective class.
+> * We update the unit's `v_speed` (vertical speed).
+> * We set the unit's sprite to the Sprite node indicated by the 0 array index of the "Jump" node list, as defined in `UnitSprites` in `Constants.gd`. In this case, it's the _Jump1_ node.
+6. 
 
 ## Known Bugs
 
