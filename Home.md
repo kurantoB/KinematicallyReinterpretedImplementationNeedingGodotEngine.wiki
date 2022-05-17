@@ -74,5 +74,7 @@ Making a new `UnitType` comes with its own set of housework. See below for the r
 
 ## Known Bugs
 
-This might be hard to reproduce, but if you jump and land exactly at the corner where the floor meets a wall (with directional influence), you plow right through.
-Feel free to look into the issue and apply a custom fix...!
+* This might be hard to reproduce, but if you jump and land exactly at the corner where the floor meets a wall (with directional influence), you plow right through.
+* Sometimes, landing on a ramp from midair with horizontal velocity causes you to move along the ramp in unusually high speeds.
+
+Feel free to look into these issues and apply a custom fix...!
