@@ -84,6 +84,9 @@ Let's take a look at how one simple action is propagated through the game logic,
 3. `_process(delta)` is called from `res://Scripts/GameScene.gd`.
 4. Player input is handled in `handle_player_input()` in `GameScene.gd`. 
 > By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
+> * `CURRENT_ACTION` is set to `JUMPING`
+> * `IS_ON_GROUND` is set to `false`
+> * There is one additional operation, which is setting the `just_jumped` field of `Unit.gd` to `true`. This field is to ensure that the game doesn't recognize any subsequent jump command until the player releases the jump key and presses it again the next time. (You don't want to have the player jump again upon contact with the ground despite not letting go of the key.)
 5. 
 
 ## Known Bugs
