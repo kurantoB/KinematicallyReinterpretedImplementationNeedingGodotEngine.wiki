@@ -79,8 +79,7 @@ We can trace through the simple action of a player starting off at a state of be
 1. In the initial idle state, the unit's conditions are as follows:
 > * `CURRENT_ACTION` = `IDLE`
 > * `IS_ON_GROUND` = `true`
-> * `MOVING_STATUS` = `IDLE`
-> `MOVING_STATUS` isn't really relevant to our scenario, so we'll ignore this one condition going forward.
+> * `MOVING_STATUS` = `IDLE` (This one condition isn't really relevant to our scenario, so we'll ignore it going forward.)
 2. 
 
 ## Known Bugs
