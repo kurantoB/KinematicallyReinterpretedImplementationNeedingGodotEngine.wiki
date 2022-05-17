@@ -5,6 +5,10 @@ Kinematically Reinterpreted Implementation Needing Godot Engine (KRINGE for shor
 
 KRINGE is a bare-bones implementation of a platformer with just a single scene and a single unit type which is the player. It leaves room for you to build custom stages with your own assets, as well as customizing different unit types along with their associated behaviors and sprites.
 
+## Prerequisites
+
+Before using this boilerplate, you would need to know Godot basics (especially TileMap), GDScript, and scene inheritance.
+
 ## Boilerplate Features
 
 If you run the project straight out of the box, you can control the player through left/right arrow keys, while being able to jump with Z. If you fall off the stage, you just fall indefinitely.
