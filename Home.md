@@ -96,10 +96,9 @@ Let's take a look at how one simple action is propagated through the game logic,
 > During the first frame of jumping, there isn't much in the way of collisions, so all we're doing is applying 1 frame's worth of gravity to the unit. The slight decrease in the unit's `v_speed` won't accumulate over the next few frames if the player keeps the jump key pressed down because the next `process_unit()` calls would set `v_speed` to whatever the jump value is again.
 7. Finally, the unit `react()`s and executes on the movement speed (i.e. the `v_speed` and `h_speed`) it ends up with at this point. We arrive at its new `pos` vector (which is distinguished from `position` in that `pos` is in grid space instead of world space).
 > 1 unit of grid space is equal to the number of pixels defined by `GRID_SIZE` in `Constants.gd`. Contrary to world space, the y value increases from bottom to top. All measurements and calculations in KRINGE are done in grid space.
-8. Here are the unit's resulting conditions:
+8. Here are the unit's resulting conditions. Note: these may not necessary match the changes done by `handle_player_input()`. It's possible for `process_unit()` and `interact()` to alter them as well.
 > * `CURRENT_ACTION` = `JUMPING`
 > * `IS_ON_GROUND` = `false`
-Note: these may not necessary match the changes done by `handle_player_input()`. It's possible for `process_unit()` and `interact()` to alter them as well.
 
 ## Known Bugs
 
