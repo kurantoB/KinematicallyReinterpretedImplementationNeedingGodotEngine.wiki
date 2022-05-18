@@ -7,7 +7,7 @@ KRINGE is a bare-bones implementation of a platformer with just a single scene a
 
 ## Prerequisites
 
-Before using this boilerplate, you would need to be already somewhat familiar with Godot basics (especially TileMap), GDScript, and scene inheritance.
+Before using this boilerplate, you would need to be already somewhat familiar with Godot basics, especially TileMap, GDScript, scene inheritance, and sprites/animations.
 
 ## Boilerplate Features
 
@@ -66,7 +66,7 @@ Making a new `UnitType` comes with its own set of housework. See below for the r
 * `UnitType` - a list of different unit types. You'll need to add a new enum here.
 * `ActionType` - Add new actions as you see fit (for example, crouch, recoil, etc.). The pool of actions available for a given unit type is configured in `UNIT_TYPE_ACTIONS` .
 * `UnitCondition` - every unit contains a set of conditions, which are defined here. Their default values are configured in `UNIT_TYPE_CONDITIONS`. Configure the default conditions for your custom unit type.
-> * A unit can only have one `CURRENT_ACTION` at any given point in time. The pool of current actions available for a given unit type is configured in `UNIT_TYPE_CURRENT_ACTIONS`.
+> * A unit can only have one `CURRENT_ACTION` at any given point in time. The pool of current actions available for a given unit type is configured in `UNIT_TYPE_CURRENT_ACTIONS`. A `CURRENT_ACTION` is something that persists across multiple frames and shouldn't be confused with actions under `ActionType`, which are only evaluated for a specific frame.
 > * Likewise, units can only have one `MOVING_STATUS` at any given point in time. `UnitMovingStatus` is the pool of available moving statuses. By default, you only have `IDLE` and `MOVING`, but you can add more statuses, like dashing, if you want that feature.
 * `CURRENT_ACTION_TIMERS` is to configure durations for select `UnitCurrentAction`s (that have a timeout) per unit type. For now, it's only used to configure how long a player's jump command is recognized before gravity takes over and the player's `CURRENT_ACTION` automatically becomes `UnitCurrentAction.IDLE`.
 * `ENV_COLLIDERS` is where the (environmental) collision detection for a given unit type is configured. To take `PLAYER`'s example, we have 3 collision detection points - one at the player's origin, or where their feet is located (0, 0), one at the top of their head (0, 1.5), and one in the middle of the two. The unit of measure is in grid units. The list of `DIRECTION`s describe which direction the given collision detection point checks for. For example, the one at the player's feet checks for left, down, and right collisions.
