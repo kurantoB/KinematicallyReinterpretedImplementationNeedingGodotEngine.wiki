@@ -102,6 +102,7 @@ Let's take a look at how one simple action is propagated through the game logic,
 
 ## Known Bugs
 
+* Pressing jump, letting go, re-pressing and holding it while midair will cause you to jump immediately upon contact with the ground.
 * This might be hard to reproduce, but if you jump and land exactly at the corner where the floor meets a wall (with directional influence), you plow right through.
 * Sometimes, landing on a ramp from midair with horizontal velocity causes you to move along the ramp in unusually high speeds.
 
