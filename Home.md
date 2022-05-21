@@ -51,7 +51,7 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 * Add a player instance under your root node. It must be named _Player_. (The boilerplate resource is `res://Units/Player.tscn`, which you are free to edit and customize.)
 * Add a _Camera2D_ object as a child of the player instance, which will be main camera. It must be named _Camera2D_.
 
-## Making a Custom Unit
+## Defining a Custom Unit
 
 A unit follows an archetype, which comes with its own archetype-specific properties, behaviors, and sprites.
 
