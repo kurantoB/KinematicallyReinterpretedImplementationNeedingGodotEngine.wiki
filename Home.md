@@ -102,6 +102,8 @@ Let's take a look at how one simple action is propagated through the game logic,
 
 ## Known Bugs
 
+* This might be hard to reproduce, but if you jump and land exactly at the corner where the floor meets a wall (with directional influence), you plow right through.
+* Landing on a steep slope with high speeds ignores the slope.
 * Sometimes, landing on a ramp from midair with horizontal velocity causes you to move along the ramp in unusually high speeds.
 
 Feel free to look into these issues and apply a custom fix...!
