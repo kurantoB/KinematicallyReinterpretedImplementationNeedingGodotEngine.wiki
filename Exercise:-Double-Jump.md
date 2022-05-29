@@ -19,3 +19,8 @@ with
 `not (not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND] and not player.double_jump_available)`
 
 Instead of discarding the jump input when the player is midair, we discard it when the player is midair and does not have double jump available.
+
+In the block of code handled by `elif`, add the following lines:
+
+`if not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:`
+> `   player.double_jump_available = false`
