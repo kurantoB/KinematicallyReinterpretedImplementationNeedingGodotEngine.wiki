@@ -23,4 +23,6 @@ Instead of discarding the jump input when the player is midair, we discard it wh
 In the block of code handled by `elif`, add the following lines:
 
 `if not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:`
+
+
 `   player.double_jump_available = false`
