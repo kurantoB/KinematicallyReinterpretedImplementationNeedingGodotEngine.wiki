@@ -12,7 +12,9 @@ In GameScene's `handle_player_input()` find where the jump input is handled:
 
 Since our conditions for registering a jump now extends beyond whether or not the player is on the ground, we should replace that condition. In the `elif` clause, replace
 
-`player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]` with
+`player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]`
+
+with
 
 `not (not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND] and not player.double_jump_available)`
 
