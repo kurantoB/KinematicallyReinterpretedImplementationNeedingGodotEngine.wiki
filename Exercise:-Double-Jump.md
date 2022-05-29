@@ -7,4 +7,5 @@ We need a boolean flag to determine whether or not the player actually jumps whe
 ## 2. Update jump button handling
 
 In GameScene's `handle_player_input()` find where the jump input is handled:
+
 `if input_table[Constants.PlayerInput.GBA_A]:`
