@@ -103,5 +103,3 @@ Let's take a look at how one simple action is propagated through the game logic,
 ## Additional Notes
 
 * Camera jitter may be the cause of horizontal lines appearing on tile maps. To prevent this, go to Project Settings > Rendering > 2d and turn on Use Gpu Pixel Snap.
-
-Feel free to look into these issues and apply a custom fix...!
