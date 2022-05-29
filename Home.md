@@ -101,7 +101,7 @@ Let's take a look at how one simple action is propagated through the game logic,
 
 ## Known Bugs
 
-Doing a small jump while moving and right before entering a steep slope cause you to ignore the ground collision with the slope (and you fall through).
+Doing a small jump while moving and right before entering a steep slope causes you to ignore the ground collision with the slope (and you fall through).
 
 ## Additional Notes
 
