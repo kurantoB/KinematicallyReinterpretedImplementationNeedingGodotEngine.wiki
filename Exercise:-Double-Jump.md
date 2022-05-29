@@ -8,11 +8,11 @@ We need a boolean flag to determine whether or not the player actually jumps aga
 
 In GameScene's `handle_player_input()` find where the jump input is handled:
 
-`if input_table[Constants.PlayerInput.GBA_A]:`
+    if input_table[Constants.PlayerInput.GBA_A]:
 
 Since our conditions for registering a jump now extends beyond whether or not the player is on the ground, we should replace that condition. In the `elif` clause, replace
 
-`player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]`
+    player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]
 
 with
 
@@ -23,6 +23,4 @@ Instead of discarding the jump input when the player is midair, we discard it wh
 In the block of code handled by `elif`, add the following lines:
 
 `if not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:`
-
-
-`   player.double_jump_available = false`
+player.double_jump_available = false`
