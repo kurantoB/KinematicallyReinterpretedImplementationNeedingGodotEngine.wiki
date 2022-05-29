@@ -24,4 +24,5 @@ Now we want to disable the "can double-jump" flag once the player double-jumps. 
         player.double_jump_available = false`
 
 And because we want to do the check before disabling the IS_ON_GROUND condition (part of the jumping routine), move the following line to the end of the block:
+
     player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND] = false
