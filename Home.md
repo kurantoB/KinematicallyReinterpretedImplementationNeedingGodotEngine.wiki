@@ -41,7 +41,7 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 * `ACCELERATION` refers to how quickly units pick up speed or slow down as they move
 * `QUANTUM_DIST` is not really specific to game mechanics and you can choose to ignore it. Basically, there's always a small distance between a player's collision checking points (its hitbox, if you will) and any given collidable surface in the stage. For example, there shouldn't be a situation where the player's feet occupy the same point in world space as the floor they are touching, to avoid complicating things. `QUANTUM_DIST` needs to be small enough to not be noticeable during gameplay.
 
-`Constants.gd` also has a dictionary `CURRENT_ACTION_TIMERS` which is explained further in the Defining a Custom Unit section, but it binds a duration to a `UnitCurrentAction`. Here in the boilerplate, you can control how high you can jump by defining how long your jump lasts.
+`Constants.gd` also has a dictionary `CURRENT_ACTION_TIMERS` which is explained further in the [Defining a Custom Unit](#defining-a-custom-unit) section, but it binds a duration to a `UnitCurrentAction`. Here in the boilerplate, you can control how high you can jump by defining how long your jump lasts.
 
 ## Making a Custom Level
 
