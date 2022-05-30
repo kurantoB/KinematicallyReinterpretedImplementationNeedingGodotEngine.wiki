@@ -2,7 +2,7 @@ Let's implement double-jumping within the boilerplate.
 
 ## 1. The "double-jump available" flag
 
-We need a boolean flag to determine whether or not the player actually jumps again when the jump button is pressed while they're midair. Set this flag as a field in the Player class. From here on, we'll assume you called this variable `double_jump_available`.
+We need a boolean flag to determine whether or not the player actually jumps again when the jump button is pressed while they're midair. Set this flag as a field in the Player class and default it to true. From here on, we'll assume you called this variable `double_jump_available`.
 
 ## 2. Update jump button handling
 
