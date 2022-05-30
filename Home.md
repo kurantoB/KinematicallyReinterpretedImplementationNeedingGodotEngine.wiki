@@ -65,7 +65,7 @@ A unit follows an archetype, which comes with its own archetype-specific propert
 Making a new `UnitType` comes with its own set of housework. See below for the relevant `Constants.gd` sections that allow you to configure a custom unit type.
 
 * `UnitType` - a list of different unit types. You'll need to add a new enum here.
-* `ActionType` - Add new actions as you see fit (for example, crouch, recoil, etc.). The pool of actions available for a given unit type is configured in `UNIT_TYPE_ACTIONS` .
+* `ActionType` - Add new actions as you see fit (for example, crouch, recoil, etc.). The pool of actions available for a given unit type is maintained in `UNIT_TYPE_ACTIONS`.
 * `UnitCondition` - every unit contains a set of conditions, which are defined here. Their default values are configured in `UNIT_TYPE_CONDITIONS`. Configure the default conditions for your custom unit type.
 > * A unit can only have one `CURRENT_ACTION` at any given point in time. The pool of current actions available for a given unit type is configured in `UNIT_TYPE_CURRENT_ACTIONS`. A `CURRENT_ACTION` is something that persists across multiple frames and shouldn't be confused with actions under `ActionType`, which are only evaluated for a specific frame.
 > * Likewise, units can only have one `MOVING_STATUS` at any given point in time. `UnitMovingStatus` is the pool of available moving statuses. By default, you only have `IDLE` and `MOVING`, but you can add more statuses, like dashing, if you want that feature.
