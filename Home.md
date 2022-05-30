@@ -107,4 +107,4 @@ Doing a small jump while moving and right before entering a steep slope causes y
 
 ## Additional Notes
 
-* Camera jitter may be the cause of horizontal lines appearing on tile maps. To prevent this, go to Project Settings > Rendering > 2d and turn on Use Gpu Pixel Snap.
+Camera jitter may be the cause of horizontal lines appearing on tile maps. To prevent this, go to Project Settings > Rendering > 2d and turn on Use Gpu Pixel Snap.
