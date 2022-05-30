@@ -4,7 +4,7 @@ Let's implement dashing within the boilerplate framework. Here, we define the da
 
 We need a new `ActionType` for dashing. Since `ActionType`s are scoped to the current frame only, this will be an instantaneous dash command that will make persistent changes to player properties. Open `Constants.gd` and add `DASH` to the `ActionType` enum, and to the `UNIT_TYPE_ACTIONS` dictionary under 'PLAYER'.
 
-We need a way to define the time window within which the game will register a dash action upon the second press. We want to store this in a way that makes it handy to add timers for other actions, so let's make it a shared constant that can bind a duration to any `ActionType`. Add an `ACTION_TIMERS` dictionary to `Constants.gd` (the time window value is arbitrary):
+Dashing involves pressing the same button twice in rapid succession, so there needs to be a timeout configured. We need a way to define the time window within which the game will register a dash action upon the second press, and also want to store this in a way that makes it handy to add timers for other actions, so let's make it a shared constant that can bind a duration to any `ActionType`. Add an `ACTION_TIMERS` dictionary to `Constants.gd` (the time window value is arbitrary):
 
     const ACTION_TIMERS = {
         UnitType.PLAYER: {
