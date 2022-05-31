@@ -46,7 +46,7 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 ## Making a Custom Level
 
 * If you're using a custom tile set, save it in `res://Tile Sets/`.
-> * In `res://Scripts/Constants.gd`, make a new entry in the `TileSetMapElems` dictionary for your custom tile set
+  * In `res://Scripts/Constants.gd`, make a new entry in the `TileSetMapElems` dictionary for your custom tile set
 * Make a new scene and attach `res://Scripts/GameScene.gd`. Set the "Tile Set Name" property to the corresponding tile set name in `TileSetMapElems` in `Constants.gd`.
 * Make a TileMap child node to your root node. It must be named _Stage_. Build your tile map using the tile set corresponding to the `TileSetMapElems` entry referenced by "Tile Set Name". Note: only put stage elements into this tile map, no background elements, etc.
 * Add a player instance under your root node. It must be named _Player_. (The boilerplate resource is `res://Units/Player.tscn`, which you are free to edit and customize.)
@@ -57,7 +57,7 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 A unit follows an archetype, which comes with its own archetype-specific properties, behaviors, and sprites.
 
 * `res://Units/` exists to house unit archetypes. In your custom unit scene root node (which should be a Node2D), attach your custom unit script from the `res://Scripts/Units/` directory. Like `Player.gd`, it should inherit from `res://Scripts/Unit.gd`. (If you're editing `res://Units/Player.tscn` itself, then you'd want to be editing `res://Scripts/Units/Player.gd`.)
-> * `Unit.gd` consumes an int parameter "Unit Type", which for _Player_ would be set to 0. If you're making a non-player unit, you'd need to define the unit type in `Constants.gd` and set this parameter to the int representing its `UnitType` enum value in `Constants.gd`.
+  * `Unit.gd` consumes an int parameter "Unit Type", which for _Player_ would be set to 0. If you're making a non-player unit, you'd need to define the unit type in `Constants.gd` and set this parameter to the int representing its `UnitType` enum value in `Constants.gd`.
 * The root node's children are the Sprites and AnimatedSprites that belong to this unit type. The next section includes a description of how to bind them to your custom unit type.
 
 ### `UnitType` in `Constants.gd`
@@ -67,8 +67,8 @@ Making a new `UnitType` comes with its own set of housework. See below for the r
 * `UnitType` - a list of different unit types. You'll need to add a new enum here.
 * `ActionType` - Add new actions as you see fit (for example, crouch, recoil, etc.). The pool of actions available for a given unit type is maintained in `UNIT_TYPE_ACTIONS`.
 * `UnitCondition` - every unit contains a set of conditions, which are defined here. Their default values are configured in `UNIT_TYPE_CONDITIONS`. Configure the default conditions for your custom unit type.
-> * A unit can only have one `CURRENT_ACTION` at any given point in time. The pool of current actions available for a given unit type is configured in `UNIT_TYPE_CURRENT_ACTIONS`. A `CURRENT_ACTION` is something that persists across multiple frames and shouldn't be confused with actions under `ActionType`, which are only evaluated for a specific frame.
-> * Likewise, units can only have one `MOVING_STATUS` at any given point in time. `UnitMovingStatus` is the pool of available moving statuses. By default, you only have `IDLE` and `MOVING`, but you can add more statuses, like dashing, if you want that feature.
+  * A unit can only have one `CURRENT_ACTION` at any given point in time. The pool of current actions available for a given unit type is configured in `UNIT_TYPE_CURRENT_ACTIONS`. A `CURRENT_ACTION` is something that persists across multiple frames and shouldn't be confused with actions under `ActionType`, which are only evaluated for a specific frame.
+  * Likewise, units can only have one `MOVING_STATUS` at any given point in time. `UnitMovingStatus` is the pool of available moving statuses. By default, you only have `IDLE` and `MOVING`, but you can add more statuses, like dashing, if you want that feature.
 * `CURRENT_ACTION_TIMERS` is to configure durations for select `UnitCurrentAction`s (that have a timeout) per unit type. For now, it's only used to configure how long a player's jump command is recognized before gravity takes over and the player's `CURRENT_ACTION` automatically becomes `UnitCurrentAction.IDLE`.
 * `ENV_COLLIDERS` is where the (environmental) collision detection for a given unit type is configured. To take `PLAYER`'s example, we have 3 collision detection points - one at the player's origin, or where their feet is located (0, 0), one at the top of their head (0, 1.5), and one in the middle of the two. The unit of measure is in grid units. The list of `DIRECTION`s describe which direction the given collision detection point checks for. For example, the one at the player's feet checks for left, down, and right collisions.
 * `UnitSprites` groups a given unit type's sprites into different classes. The sprite configuration is mostly intended to be parsed by the custom unit script unless they have to do with being idle, moving, or jumping, which are assumed universal across all unit types and hence parsed by `res://Scripts/Unit.gd`. The "node list" portion of the config are extracted among the children of the unit root node (i.e. the Sprites and AnimatedSprites).
@@ -78,35 +78,35 @@ Making a new `UnitType` comes with its own set of housework. See below for the r
 Let's take a look at how one simple action is propagated through the game logic, to give an idea of what customizing new/existing actions and new/existing unit types would entail. We can trace through the scenario where a player starts off at a state of being idle, to having received the command to jump.
 
 1. In the initial idle state, the unit's conditions are as follows:
-> * `CURRENT_ACTION` = `IDLE`
-> * `IS_ON_GROUND` = `true`
-> * `MOVING_STATUS` = `IDLE` (This one condition isn't really relevant to our scenario, so we'll ignore it going forward.)
+  * `CURRENT_ACTION` = `IDLE`
+  * `IS_ON_GROUND` = `true`
+  * `MOVING_STATUS` = `IDLE` (This one condition isn't really relevant to our scenario, so we'll ignore it going forward.)
 2. In this frame, the player's input for jumping (Z key) is registered.
 3. `_process()`, Godot's default per-frame handler, is called from `res://Scripts/GameScene.gd`. The following steps break down the components of this call.
 4. Player input is handled in `handle_player_input()` in `GameScene.gd`. 
-> By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
-> * The `actions` dictionary in `Unit.gd` is updated to have its `JUMP` action type mapped to `true`. In other words, we're setting the "jump" flag for this unit for this frame.
-> * `CURRENT_ACTION` is set to `JUMPING`
-> * `IS_ON_GROUND` is set to `false`
-> * One extra Player field to be aware of is `jump_available`, and it's to ensure that the game doesn't recognize any subsequent jump command until the player presses it again while on the ground. (You don't want to have the player jump again upon contact with the ground despite not having released the key.)
+  By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
+  * The `actions` dictionary in `Unit.gd` is updated to have its `JUMP` action type mapped to `true`. In other words, we're setting the "jump" flag for this unit for this frame.
+  * `CURRENT_ACTION` is set to `JUMPING`
+  * `IS_ON_GROUND` is set to `false`
+  * One extra Player field to be aware of is `jump_available`, and it's to ensure that the game doesn't recognize any subsequent jump command until the player presses it again while on the ground. (You don't want to have the player jump again upon contact with the ground despite not having released the key.)
 5. `process_unit()` in `Unit.gd` is called. Think of this function as the unit "declaring its intention." In other words, the movement speed is set according to the actions the unit is taking this frame, without taking the environment (i.e. the stage) into account just yet.
-> The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where we check each action type available for this unit type to see if the unit is taking the action this frame. Since we're jumping this frame, we have a function that handles it: `jump()`. This is a special case in that jumping is assumed to be universal across all unit types - any action that is specific to a particular unit type should be handled in said unit type's respective class.
-> * We update the unit's `v_speed` (vertical speed).
-> * We set the unit's sprite to the Sprite node indicated by the 0 array index of the "Jump" node list, as defined in `UnitSprites` in `Constants.gd`. In this case, it's the _Jump1_ node.
+  The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where we check each action type available for this unit type to see if the unit is taking the action this frame. Since we're jumping this frame, we have a function that handles it: `jump()`. This is a special case in that jumping is assumed to be universal across all unit types - any action that is specific to a particular unit type should be handled in said unit type's respective class.
+  * We update the unit's `v_speed` (vertical speed).
+  * We set the unit's sprite to the Sprite node indicated by the 0 array index of the "Jump" node list, as defined in `UnitSprites` in `Constants.gd`. In this case, it's the _Jump1_ node.
 6. `interact()` in `StageEnvironment.gd` is called on the unit. Here, we take the unit, which already "declared its intention" via its updated movement speed, and apply gravity and collision calculations to it. The result is a new movement speed (which may or may not end up being the same.)
-> During the first frame of jumping, there isn't much in the way of collisions, so all we're doing is applying 1 frame's worth of gravity to the unit. The slight decrease in the unit's `v_speed` won't accumulate over the next few frames if the player keeps the jump key pressed down because the next `process_unit()` calls would set `v_speed` to whatever the jump value is again.
+  During the first frame of jumping, there isn't much in the way of collisions, so all we're doing is applying 1 frame's worth of gravity to the unit. The slight decrease in the unit's `v_speed` won't accumulate over the next few frames if the player keeps the jump key pressed down because the next `process_unit()` calls would set `v_speed` to whatever the jump value is again.
 7. Finally, the unit `react()`s and executes on the movement speed (i.e. the `v_speed` and `h_speed`) it ends up with at this point. We arrive at its new `pos` vector (which is distinguished from `position` in that `pos` is in grid space instead of world space).
-> 1 unit of grid space is equal to the number of pixels defined by `GRID_SIZE` in `Constants.gd`. Contrary to world space, the y value increases from bottom to top. All measurements and calculations in KRINGE are done in grid space.
+  1 unit of grid space is equal to the number of pixels defined by `GRID_SIZE` in `Constants.gd`. Contrary to world space, the y value increases from bottom to top. All measurements and calculations in KRINGE are done in grid space.
 8. Here are the unit's resulting conditions. Note: these may not necessary match the changes done by `handle_player_input()`. It's possible for `process_unit()` and `interact()` to alter them as well.
-> * `CURRENT_ACTION` = `JUMPING`
-> * `IS_ON_GROUND` = `false`
+  * `CURRENT_ACTION` = `JUMPING`
+  * `IS_ON_GROUND` = `false`
 
 ## Exercises
 
 Try the following exercises!
 
 - [Implementing double-jump](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki/Exercise:-Double-Jump)
-- Implementing dashing
+- [Implementing dashing](/Exercise:-Dashing)
 
 ## Known Bugs
 
