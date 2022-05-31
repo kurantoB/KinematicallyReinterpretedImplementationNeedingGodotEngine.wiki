@@ -15,12 +15,12 @@ Dashing involves pressing the same button twice in rapid succession, so there ne
 There are a few things to add to `Unit.gd` to accommodate this timer:
  - A map of `ActionType` to time remaining
 
-        var timer_actions = {}
+    var timer_actions = {}
 
  - A way to initialize this map. In the `_ready()` function, add the following:
 
-        for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
-            timer_actions[timer_action_num] = 0
+    for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
+        timer_actions[timer_action_num] = 0
 
  - A function to start the timer for an action
 
