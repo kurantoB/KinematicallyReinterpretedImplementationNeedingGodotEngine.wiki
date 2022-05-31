@@ -185,4 +185,4 @@ Finally, back in our old friend `Constants.gd`, add locate the `UnitSprites` dic
 
     "Dash": [true, ["Dash"]],
 
-`true` means this is an animation (as opposed to a static image) and the `["Dash"]` list are the child nodes of Player referenced by the `"Dash"` sprite class.
+`true` means this is an animation (as opposed to a static image) and the `["Dash"]` list are the child nodes of Player bound to the `"Dash"` sprite class.
