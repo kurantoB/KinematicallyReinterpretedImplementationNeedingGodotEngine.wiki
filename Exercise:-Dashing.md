@@ -82,6 +82,30 @@ Moving on to the `handle_player_input()` function in `GameScene.gd`:
         if input_table[Constants.PlayerInput.LEFT] or input_table[Constants.PlayerInput.RIGHT]:
 
 The different code paths for handling dashing are as follows:
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is true
-   - A dash action should be registered if the dash timer has been started and is still active and the directional input matches the player's `dash_facing` direction.
-   - Restart the dash timer regardless of its previous state and assign the directional input to the player's `dash_facing`.
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is `true`
+   - In this scenario, the player is on the ground and not in the middle of moving or dashing.
+   - Register a dash action if the dash timer has been started and is still active and the directional input matches the player's `dash_facing` direction.
+   - Restart the dash timer.
+   - Assign the player's `dash_facing` as the directional input.
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is `false`
+   - Here, the player is midair and not in the middle of moving or dashing.
+   - Register a normal move action.
+   - Reset the dash timer.
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is 'true'
+   - Here, the player is on the ground and in the middle of moving.
+   - Register a normal move action.
+   - Restart the dash timer if the directional input does not match the player's `dash_facing` direction.
+   - Assign the player's `dash_facing` as the directional input.
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is 'false'
+   - Here, the player is midair and in the middle of moving.
+   - Register a normal move action.
+   - Reset the dash timer.
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `DASHING`
+   - Here, the player is on the ground and in the middle of dashing.
+   - Register a normal move action if the directional input does not match the player's `dash_facing` direction. Otherwise, register a dash action.
+   - Restart the dash timer.
+   - Assign the player's `dash_facing` as the directional input.
+ - If `CURRENT_ACTION` is `JUMPING`
+   - Here, the player is midair and in the middle of jumping.
+   - Register a normal move action.
+   - Reset the dash timer.
