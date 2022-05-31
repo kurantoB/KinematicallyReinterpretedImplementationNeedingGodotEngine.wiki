@@ -31,10 +31,10 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
 
  - A function to reset the timer for an action
 
-        func reset_timer_action(action : int):
-            assert(action in Constants.UNIT_TYPE_ACTIONS[unit_type])
-            assert(action in Constants.ACTION_TIMERS[unit_type].keys())
-            timer_actions[action] = 0
+       func reset_timer_action(action : int):
+           assert(action in Constants.UNIT_TYPE_ACTIONS[unit_type])
+           assert(action in Constants.ACTION_TIMERS[unit_type].keys())
+           timer_actions[action] = 0
 
  - A function to attempt an action within context of its corresponding timer:
 
