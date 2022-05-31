@@ -94,7 +94,7 @@ The different code paths for handling dashing are as follows:
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is 'true'
    - Here, the player is on the ground and in the middle of moving.
    - Register a normal move action.
-   - Restart the dash timer if the directional input does not match the player's `dash_facing` direction.
+   - Restart the dash timer if the directional input does not match the player's `facing` direction.
    - Assign the player's `dash_facing` as the directional input.
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is 'false'
    - Here, the player is midair and in the middle of moving.
@@ -109,3 +109,56 @@ The different code paths for handling dashing are as follows:
    - Here, the player is midair and in the middle of jumping.
    - Register a normal move action.
    - Reset the dash timer.
+
+Find the part of the code where the conditions for registering a move action are checked:
+
+    if (player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE
+    or player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.JUMPING):
+        # set move
+        player.handle_input_move()
+
+Replace the above block with all of the below:
+
+    if player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE:
+        if player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.IDLE:
+            if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
+                if (player.timer_actions[Constants.ActionType.DASH] > 0 and (
+                    player.dash_facing == Constants.DIRECTION.LEFT and dir_input == Constants.PlayerInput.LEFT
+                    or player.dash_facing == Constants.DIRECTION.RIGHT and dir_input == Constants.PlayerInput.RIGHT)):
+                    player.handle_input_dash()
+                else:
+                    player.handle_input_move()
+                player.set_timer_action(Constants.ActionType.DASH)
+                if dir_input == Constants.PlayerInput.LEFT:
+                    player.dash_facing = Constants.DIRECTION.LEFT
+                elif dir_input == Constants.PlayerInput.RIGHT:
+                    player.dash_facing = Constants.DIRECTION.RIGHT
+            else:
+                player.handle_input_move()
+                player.reset_timer_action(Constants.ActionType.DASH)
+        elif player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.MOVING:
+            player.handle_input_move()
+            if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
+                if (player.facing == Constants.DIRECTION.LEFT and dir_input == Constants.PlayerInput.RIGHT
+                    or player.facing == Constants.DIRECTION.RIGHT and dir_input == Constants.PlayerInput.LEFT):
+                    player.set_timer_action(Constants.ActionType.DASH)
+                if dir_input == Constants.PlayerInput.LEFT:
+                    player.dash_facing = Constants.DIRECTION.LEFT
+                elif dir_input == Constants.PlayerInput.RIGHT:
+                    player.dash_facing = Constants.DIRECTION.RIGHT
+            else:
+                player.reset_timer_action(Constants.ActionType.DASH)
+        else:
+            if (player.facing == Constants.DIRECTION.LEFT and dir_input == Constants.PlayerInput.RIGHT
+                or player.facing == Constants.DIRECTION.RIGHT and dir_input == Constants.PlayerInput.LEFT):
+                player.handle_input_move()
+            else:
+                player.handle_input_dash()
+            player.set_timer_action(Constants.ActionType.DASH)
+            if dir_input == Constants.PlayerInput.LEFT:
+                player.dash_facing = Constants.DIRECTION.LEFT
+            elif dir_input == Constants.PlayerInput.RIGHT:
+                player.dash_facing = Constants.DIRECTION.RIGHT
+    elif player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.JUMPING:
+        player.handle_input_move()
+        player.reset_timer_action(Constants.ActionType.DASH)
