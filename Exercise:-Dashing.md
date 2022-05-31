@@ -17,6 +17,11 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
 
         var timer_actions = {}
 
+ - A way to initialize this map. In the `_ready()` function, add the following:
+
+        for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
+            timer_actions[timer_action_num] = 0
+
  - A function to start the timer for an action
 
         func set_timer_action(action : int):
@@ -30,3 +35,10 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
             assert(action in Constants.UNIT_TYPE_ACTIONS[unit_type])
             assert(action in Constants.ACTION_TIMERS[unit_type].keys())
             timer_actions[action] = 0
+
+ - A function to attempt an action within context of its corresponding timer:
+
+        func do_with_timeout(action : int):
+            if timer_actions[action] == 0:
+                set_action(action)
+                set_timer_action(action)
