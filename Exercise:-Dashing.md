@@ -14,7 +14,9 @@ Dashing involves pressing the same button twice in rapid succession, so there ne
 
 There are a few things to add to `Unit.gd` to accommodate this timer:
  - A map of `ActionType` to time remaining
-   -     var timer_actions = {}
+
+        var timer_actions = {}
+
  - A function to start the timer for an action
 
         func set_timer_action(action : int):
