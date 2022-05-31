@@ -167,3 +167,4 @@ Now, you should be able to dash when you run the game. We're still missing the d
 
 ## 3. Implementing the animation
 
+Open the Player scene: `res://Units/Player.tscn` and add an AnimatedSprite child node. Rename it to _Dash_. There's an Animation Frames resource for dashing already prepared: `res://Graphics/Animations/PlayerDash.tres`. Load it into the AnimatedSprite.
