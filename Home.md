@@ -106,7 +106,7 @@ Let's take a look at how one simple action is propagated through the game logic,
 Try the following exercises!
 
 - [Implementing double-jump](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki/Exercise:-Double-Jump)
-- [Implementing dashing](/Exercise:-Dashing)
+- [Implementing dashing](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki/Exercise:-Dashing)
 
 ## Known Bugs
 
