@@ -101,6 +101,13 @@ Let's take a look at how one simple action is propagated through the game logic,
 > * `CURRENT_ACTION` = `JUMPING`
 > * `IS_ON_GROUND` = `false`
 
+## Exercises
+
+Try the following exercises!
+
+- [Implementing double-jump](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki/Exercise:-Double-Jump)
+- Implementing dashing
+
 ## Known Bugs
 
 Doing a small jump while moving and right before entering a steep slope causes you to ignore the ground collision with the slope (and you fall through).
