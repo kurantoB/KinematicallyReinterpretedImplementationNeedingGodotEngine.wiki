@@ -67,12 +67,19 @@ In `Player.gd`, make a function to handle dash inputs that have registered, simi
         set_unit_condition(Constants.UnitCondition.MOVING_STATUS, Constants.UnitMovingStatus.DASHING)
         target_move_speed = Constants.DASH_SPEED
 
-Since `target_move_speed` now varies depending on whether the unit is dashing, it now also needs to be set in `Unit.gd`'s `handle_input_move()`:
+We also need another field in Player to keep track of the direction that we will check during the second press of a direction to see if they match:
+
+    var dash_facing : int
+
+Since `target_move_speed` now varies depending on whether the unit is dashing, it now also needs to be set in `Unit.gd`'s `handle_input_move()` to the normal move speed as opposed to dash speed:
 
     target_move_speed = Constants.UNIT_TYPE_MOVE_SPEEDS[unit_type]
 
 Moving on to the `handle_player_input()` function in `GameScene.gd`:
 
- - Find the `LEFT` / `RIGHT` player input check:
+ - Find the `LEFT` / `RIGHT` player input check. The bulk of our edit will happen here:
 
         if input_table[Constants.PlayerInput.LEFT] or input_table[Constants.PlayerInput.RIGHT]:
+
+The different code paths for handling dashing are as follows:
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is true, whether or not a dash action should be registered will depend on whether the dash timer has been started and is still active and whether the directional input matches the player's `dash_facing` field.
