@@ -79,7 +79,7 @@ Moving on to the `handle_player_input()` function in `GameScene.gd`:
 
  - Find the `LEFT` / `RIGHT` player input check. The bulk of our edit will happen here:
 
-        if input_table[Constants.PlayerInput.LEFT] or input_table[Constants.PlayerInput.RIGHT]:
+       if input_table[Constants.PlayerInput.LEFT] or input_table[Constants.PlayerInput.RIGHT]:
 
 The different code paths for handling dashing are as follows:
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is `true`
