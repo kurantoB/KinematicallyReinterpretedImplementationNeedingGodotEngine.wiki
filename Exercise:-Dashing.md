@@ -176,7 +176,7 @@ In `Player.gd`, make a function to handle dashing during the `process_unit()` ph
     func dash():
         set_sprite("Dash")
 
-In the `match action_num:` block of `func execute_actions()`, add the relevant matcher:
+In the `match action_num:` block of `execute_actions()`, add the relevant matcher:
 
     Constants.ActionType.DASH:
         dash()
