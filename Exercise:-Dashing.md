@@ -1,6 +1,6 @@
 Let's implement dashing within the boilerplate framework. Here, we define the dash input as pressing on the same direction twice rapidly in succession while the player is on the ground, and holding it down on the second press.
 
-## 1. Build an action timer framework to accommodate the 'DASH' action
+## 1. Build an action timer framework to accommodate dashing
 
 We need a new `ActionType` for dashing. Since `ActionType`s are scoped to the current frame only, this will be an instantaneous dash command that will make persistent changes to player properties. Open `Constants.gd` and add `DASH` to the `ActionType` enum, and to the `UNIT_TYPE_ACTIONS` dictionary under 'PLAYER'.
 
@@ -52,3 +52,21 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
  - A call to the function in `process_unit(delta, scene)`:
 
        advance_timers(delta)
+
+## 2. Change player input handling to accommodate dashing
+
+Some more changes needed in `Constants.gd`:
+
+ - Add `DASHING` to the `UnitMovingStatus` enum.
+ - Add const `DASH_SPEED` near where `UNIT_TYPE_MOVE_SPEEDS` is defined. For simplicity's sake, it can be a standalone float instead of a dictionary. Make it a value that's greater than `PLAYER` move speed.
+
+In `Player.gd`, make a function to handle dash inputs that have registered, similar to handle_input_move() in `Unit.gd`:
+
+    func handle_input_dash():
+        set_action(Constants.ActionType.DASH)
+        set_unit_condition(Constants.UnitCondition.MOVING_STATUS, Constants.UnitMovingStatus.DASHING)
+        target_move_speed = Constants.DASH_SPEED
+
+Since `target_move_speed` now varies depending on whether the unit is dashing, it now also needs to be set in `Player.gd`'s `handle_input_move()`:
+
+    target_move_speed = Constants.UNIT_TYPE_MOVE_SPEEDS[unit_type]
