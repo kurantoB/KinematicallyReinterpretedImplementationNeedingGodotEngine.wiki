@@ -49,7 +49,7 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
            for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
                timer_actions[timer_action_num] = move_toward(timer_actions[timer_action_num], 0, delta)
 
- - A call to the function in `process_unit(delta)`:
+ - A call to the function in `process_unit()`:
 
        advance_timers(delta)
 
@@ -171,7 +171,7 @@ Open the Player scene: `res://Units/Player.tscn` and add an AnimatedSprite child
 
 There's an animation resource for dashing already prepared: `res://Graphics/Animations/PlayerDash.tres`. Load it into the AnimatedSprite.
 
-In `Player.gd`, make a function to handle dashing during the `process_unit(delta)` phase. Simply do the sprite swap here:
+In `Player.gd`, make a function to handle dashing during the `process_unit()` phase. Simply do the sprite swap here:
 
     func dash():
         set_sprite("Dash")
