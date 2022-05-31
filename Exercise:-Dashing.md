@@ -67,6 +67,6 @@ In `Player.gd`, make a function to handle dash inputs that have registered, simi
         set_unit_condition(Constants.UnitCondition.MOVING_STATUS, Constants.UnitMovingStatus.DASHING)
         target_move_speed = Constants.DASH_SPEED
 
-Since `target_move_speed` now varies depending on whether the unit is dashing, it now also needs to be set in `Player.gd`'s `handle_input_move()`:
+Since `target_move_speed` now varies depending on whether the unit is dashing, it now also needs to be set in `Unit.gd`'s `handle_input_move()`:
 
     target_move_speed = Constants.UNIT_TYPE_MOVE_SPEEDS[unit_type]
