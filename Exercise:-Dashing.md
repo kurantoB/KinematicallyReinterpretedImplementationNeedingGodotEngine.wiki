@@ -180,3 +180,9 @@ In the `match action_num:` block of `func execute_actions(delta)`, add the relev
 
     Constants.ActionType.DASH:
         dash()
+
+Finally, back in our old friend `Constants.gd`, add locate the `UnitSprites` dictionary and the `UnitType.PLAYER` dictionary within, and add the following entry:
+
+    "Dash": [true, ["Dash"]],
+
+`true` means this is an animation (as opposed to a static image) and the `["Dash"]` list are the child nodes of Player referenced by the `"Dash"` sprite class.
