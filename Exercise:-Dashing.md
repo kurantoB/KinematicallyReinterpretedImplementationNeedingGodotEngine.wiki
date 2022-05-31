@@ -16,10 +16,9 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
  - A map of `ActionType` to time remaining
    -     var timer_actions = {}
  - A function to start the timer for an action
-   -     func set_timer_action(action : int):
-
-	     assert(action in Constants.UNIT_TYPE_ACTIONS[unit_type])
-	     assert(action in Constants.ACTION_TIMERS[unit_type].keys())
-	     timer_actions[action] = Constants.ACTION_TIMERS[unit_type][action]
+        func set_timer_action(action : int):
+	    assert(action in Constants.UNIT_TYPE_ACTIONS[unit_type])
+	    assert(action in Constants.ACTION_TIMERS[unit_type].keys())
+	    timer_actions[action] = Constants.ACTION_TIMERS[unit_type][action]
  - A function to reset the timer for an action
  
