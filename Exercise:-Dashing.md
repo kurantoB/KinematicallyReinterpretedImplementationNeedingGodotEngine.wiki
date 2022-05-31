@@ -24,10 +24,10 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
 
  - A function to start the timer for an action
 
-        func set_timer_action(action : int):
-            assert(action in Constants.UNIT_TYPE_ACTIONS[unit_type])
-            assert(action in Constants.ACTION_TIMERS[unit_type].keys())
-            timer_actions[action] = Constants.ACTION_TIMERS[unit_type][action]
+       func set_timer_action(action : int):
+           assert(action in Constants.UNIT_TYPE_ACTIONS[unit_type])
+           assert(action in Constants.ACTION_TIMERS[unit_type].keys())
+           timer_actions[action] = Constants.ACTION_TIMERS[unit_type][action]
 
  - A function to reset the timer for an action
 
@@ -38,17 +38,17 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
 
  - A function to attempt an action within context of its corresponding timer:
 
-        func do_with_timeout(action : int):
-            if timer_actions[action] == 0:
-                set_action(action)
-                set_timer_action(action)
+       func do_with_timeout(action : int):
+           if timer_actions[action] == 0:
+               set_action(action)
+               set_timer_action(action)
 
  - A function that is called every frame to advance the timers:
 
-        func advance_timers(delta):
-            for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
-            timer_actions[timer_action_num] = move_toward(timer_actions[timer_action_num], 0, delta)
+       func advance_timers(delta):
+           for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
+           timer_actions[timer_action_num] = move_toward(timer_actions[timer_action_num], 0, delta)
 
  - A call to the function in `process_unit(delta, scene)`:
 
-        advance_timers(delta)
+       advance_timers(delta)
