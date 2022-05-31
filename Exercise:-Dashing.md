@@ -48,3 +48,7 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
         func advance_timers(delta):
             for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
             timer_actions[timer_action_num] = move_toward(timer_actions[timer_action_num], 0, delta)
+
+ - A call to the function in `process_unit(delta, scene)`:
+
+        advance_timers(delta)
