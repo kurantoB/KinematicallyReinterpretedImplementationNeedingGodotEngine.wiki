@@ -49,7 +49,7 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
            for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
                timer_actions[timer_action_num] = move_toward(timer_actions[timer_action_num], 0, delta)
 
- - A call to the function in `process_unit(delta, scene)`:
+ - A call to the function in `process_unit(delta)`:
 
        advance_timers(delta)
 
@@ -167,4 +167,14 @@ Now, you should be able to dash when you run the game. We're still missing the d
 
 ## 3. Implementing the animation
 
-Open the Player scene: `res://Units/Player.tscn` and add an AnimatedSprite child node. Rename it to _Dash_. There's an Animation Frames resource for dashing already prepared: `res://Graphics/Animations/PlayerDash.tres`. Load it into the AnimatedSprite.
+Open the Player scene: `res://Units/Player.tscn` and add an AnimatedSprite child node. Rename it to _Dash_. There's an animation resource for dashing already prepared: `res://Graphics/Animations/PlayerDash.tres`. Load it into the AnimatedSprite.
+
+Now, in `Player.gd`, make a function to handle dashing during the `process_unit(delta)` phase. Simply do the sprite swap here:
+
+    func dash():
+        set_sprite("Dash")
+
+In the `match action_num:` block, add the relevant matcher:
+
+    Constants.ActionType.DASH:
+        dash()
