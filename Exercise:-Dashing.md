@@ -42,3 +42,9 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
             if timer_actions[action] == 0:
                 set_action(action)
                 set_timer_action(action)
+
+ - A function that is called every frame to advance the timers:
+
+        func advance_timers(delta):
+            for timer_action_num in Constants.ACTION_TIMERS[unit_type].keys():
+            timer_actions[timer_action_num] = move_toward(timer_actions[timer_action_num], 0, delta)
