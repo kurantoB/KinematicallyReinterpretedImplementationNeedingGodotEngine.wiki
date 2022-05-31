@@ -8,7 +8,7 @@ Dashing involves pressing the same button twice in rapid succession, so there ne
 
     const ACTION_TIMERS = {
         UnitType.PLAYER: {
-            ActionType.DASH: 0.3
+            ActionType.DASH: 0.25
         }
     }
 
