@@ -82,4 +82,5 @@ Moving on to the `handle_player_input()` function in `GameScene.gd`:
         if input_table[Constants.PlayerInput.LEFT] or input_table[Constants.PlayerInput.RIGHT]:
 
 The different code paths for handling dashing are as follows:
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is true, whether or not a dash action should be registered will depend on whether the dash timer has been started and is still active and whether the directional input matches the player's `dash_facing` field.
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is true
+   - A dash action should be registered if the dash timer has been started and is still active and the directional input matches the player's `dash_facing` field.
