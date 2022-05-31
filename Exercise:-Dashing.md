@@ -171,12 +171,12 @@ Open the Player scene: `res://Units/Player.tscn` and add an AnimatedSprite child
 
 There's an animation resource for dashing already prepared: `res://Graphics/Animations/PlayerDash.tres`. Load it into the AnimatedSprite.
 
-Now, in `Player.gd`, make a function to handle dashing during the `process_unit(delta)` phase. Simply do the sprite swap here:
+In `Player.gd`, make a function to handle dashing during the `process_unit(delta)` phase. Simply do the sprite swap here:
 
     func dash():
         set_sprite("Dash")
 
-In the `match action_num:` block, add the relevant matcher:
+In the `match action_num:` block of `func execute_actions(delta)`, add the relevant matcher:
 
     Constants.ActionType.DASH:
         dash()
