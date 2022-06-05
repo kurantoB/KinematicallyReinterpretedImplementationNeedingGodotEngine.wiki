@@ -1,3 +1,7 @@
+[![Click for video](https://img.youtube.com/vi/9Ff3kxZoK7k/0.jpg)](https://youtu.be/9Ff3kxZoK7k)
+
+_Click for video_
+
 Let's implement dashing within the boilerplate framework. Here, we define the dash input as pressing on the same direction twice rapidly in succession while the player is on the ground, and holding it down on the second press.
 
 ## 1. Build an action timer framework to accommodate dashing
