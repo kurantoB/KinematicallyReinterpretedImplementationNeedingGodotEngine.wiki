@@ -85,14 +85,14 @@ Let's take a look at how one simple action is propagated through the game logic,
 3. `_process()`, Godot's default per-frame handler, is called from `res://Scripts/GameScene.gd`. The following steps break down the components of this call.
 4. Player input is handled in `handle_player_input()` in `GameScene.gd`. 
   By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
-  * The `actions` dictionary in `Unit.gd` is updated to have its `JUMP` action type mapped to `true`. In other words, we're setting the "jump" flag for this unit for this frame.
-  * `CURRENT_ACTION` is set to `JUMPING`
-  * `IS_ON_GROUND` is set to `false`
-  * One extra Player field to be aware of is `jump_available`, and it's to ensure that the game doesn't recognize any subsequent jump command until the player presses it again while on the ground. (You don't want to have the player jump again upon contact with the ground despite not having released the key.)
+    * The `actions` dictionary in `Unit.gd` is updated to have its `JUMP` action type mapped to `true`. In other words, we're setting the "jump" flag for this unit for this frame.
+    * `CURRENT_ACTION` is set to `JUMPING`
+    * `IS_ON_GROUND` is set to `false`
+    * One extra Player field to be aware of is `jump_available`, and it's to ensure that the game doesn't recognize any subsequent jump command until the player presses it again while on the ground. (You don't want to have the player jump again upon contact with the ground despite not having released the key.)
 5. `process_unit()` in `Unit.gd` is called. Think of this function as the unit "declaring its intention." In other words, the movement speed is set according to the actions the unit is taking this frame, without taking the environment (i.e. the stage) into account just yet.
   The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where we check each action type available for this unit type to see if the unit is taking the action this frame. Since we're jumping this frame, we have a function that handles it: `jump()`. This is a special case in that jumping is assumed to be universal across all unit types - any action that is specific to a particular unit type should be handled in said unit type's respective class.
-  * We update the unit's `v_speed` (vertical speed).
-  * We set the unit's sprite to the Sprite node indicated by the 0 array index of the "Jump" node list, as defined in `UnitSprites` in `Constants.gd`. In this case, it's the _Jump1_ node.
+    * We update the unit's `v_speed` (vertical speed).
+    * We set the unit's sprite to the Sprite node indicated by the 0 array index of the "Jump" node list, as defined in `UnitSprites` in `Constants.gd`. In this case, it's the _Jump1_ node.
 6. `interact()` in `StageEnvironment.gd` is called on the unit. Here, we take the unit, which already "declared its intention" via its updated movement speed, and apply gravity and collision calculations to it. The result is a new movement speed (which may or may not end up being the same.)
   During the first frame of jumping, there isn't much in the way of collisions, so all we're doing is applying 1 frame's worth of gravity to the unit. The slight decrease in the unit's `v_speed` won't accumulate over the next few frames if the player keeps the jump key pressed down because the next `process_unit()` calls would set `v_speed` to whatever the jump value is again.
 7. Finally, the unit `react()`s and executes on the movement speed (i.e. the `v_speed` and `h_speed`) it ends up with at this point. We arrive at its new `pos` vector (which is distinguished from `position` in that `pos` is in grid space instead of world space).
