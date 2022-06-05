@@ -108,10 +108,6 @@ Try the following exercises!
 - [Implementing double-jump](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki/Exercise:-Double-Jump)
 - [Implementing dashing](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki/Exercise:-Dashing)
 
-## Known Bugs
-
-Doing a small jump while moving and right before entering a steep slope causes you to ignore the ground collision with the slope (and you fall through).
-
 ## Additional Notes
 
 Camera jitter may be the cause of horizontal lines appearing on tile maps. To prevent this, go to Project Settings > Rendering > 2d and turn on Use Gpu Pixel Snap.
