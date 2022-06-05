@@ -167,6 +167,14 @@ Replace the above block with all of the below:
         player.handle_input_move()
         player.reset_timer_action(Constants.ActionType.DASH)
 
+Locate the conditional check which detects if moving status is set to `IDLE`:
+
+    if not player.actions[Constants.ActionType.MOVE]:
+
+Add an additional check for `DASH`:
+
+    if not player.actions[Constants.ActionType.MOVE] and not player.actions[Constants.ActionType.DASH]:
+
 Now, you should be able to dash when you run the game. We're still missing the dash animation, so let's tackle that in the next section.
 
 ## 3. Implementing the animation
