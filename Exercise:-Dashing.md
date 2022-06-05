@@ -91,12 +91,12 @@ The different code paths for handling dashing are as follows:
    - Here, the player is midair and not in the middle of moving or dashing.
    - Register a normal move action.
    - Reset the dash timer.
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is 'true'
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is `true`
    - Here, the player is on the ground and in the middle of moving.
    - Register a normal move action.
    - Restart the dash timer if the directional input does not match the player's `facing` direction.
    - Assign the player's `dash_facing` as the directional input.
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is 'false'
+ - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is `false`
    - Here, the player is midair and in the middle of moving.
    - Register a normal move action.
    - Reset the dash timer.
