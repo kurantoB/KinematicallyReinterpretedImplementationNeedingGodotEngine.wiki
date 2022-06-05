@@ -1,4 +1,5 @@
-https://youtu.be/d9v0Sqy1x0Y
+[![Click for video](https://img.youtube.com/vi/d9v0Sqy1x0Y/0.jpg)](https://youtu.be/d9v0Sqy1x0Y)
+
 
 ## Welcome to the Kinematically Reinterpreted Implementation Needing Godot Engine wiki!
 
