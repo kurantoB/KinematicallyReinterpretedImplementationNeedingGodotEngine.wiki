@@ -167,7 +167,7 @@ Replace the above block with all of the below:
         player.handle_input_move()
         player.reset_timer_action(Constants.ActionType.DASH)
 
-Locate the conditional check which detects if moving status is set to `IDLE`:
+Locate the check which detects if the moving status should be set to `IDLE`:
 
     if not player.actions[Constants.ActionType.MOVE]:
 
