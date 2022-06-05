@@ -62,7 +62,7 @@ A unit follows an archetype, which comes with its own archetype-specific propert
 
 ### `UnitType` in `Constants.gd`
 
-Making a new `UnitType` comes with its own set of housework. See below for the relevant `Constants.gd` sections that allow you to configure a custom unit type.
+Making a new `UnitType`, or further customizing an existing one, comes with its own set of housework. See below for the relevant `Constants.gd` sections that allow you to configure a custom unit type.
 
 * `UnitType` - A list of different unit types. You'll need to add a new enum here.
 * `ActionType` - Add new actions as you see fit (for example, crouch, recoil, etc.). The pool of actions available for a given unit type is maintained in `UNIT_TYPE_ACTIONS`.
