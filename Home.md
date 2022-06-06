@@ -83,9 +83,9 @@ Making a new `UnitType`, or further customizing an existing one, comes with its 
 Let's take a look at how one simple action is propagated through the game logic, to give an idea of what customizing new/existing actions and new/existing unit types would entail. We can trace through the scenario where a player starts off at a state of being idle, to having received the command to jump.
 
 1. In the initial idle state, the unit's conditions are as follows:
-  * `CURRENT_ACTION` = `IDLE`
-  * `IS_ON_GROUND` = `true`
-  * `MOVING_STATUS` = `IDLE` (This one condition isn't really relevant to our scenario, so we'll ignore it going forward.)
+    * `CURRENT_ACTION` = `IDLE`
+    * `IS_ON_GROUND` = `true`
+    * `MOVING_STATUS` = `IDLE` (This one condition isn't really relevant to our scenario, so we'll ignore it going forward.)
 2. In this frame, the player's input for jumping (Z key) is registered.
 3. `_process()`, Godot's default per-frame handler, is called from `res://Scripts/GameScene.gd`. The following steps break down the components of this call.
 4. Player input is handled in `handle_player_input()` in `GameScene.gd`. 
