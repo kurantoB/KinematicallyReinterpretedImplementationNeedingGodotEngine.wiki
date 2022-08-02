@@ -27,19 +27,13 @@ Now we want to disable the "can double-jump" flag once the player double-jumps. 
     if not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
         player.double_jump_available = false
 
-## 3. Handling the case of no jump input
+## 3. Re-enabling double-jump
 
-When the player is on the ground, both `jump_available` and `double_jump_available` flags should be enabled. When the player is not on the ground, `jump_available` should be enabled only if double-jumping is available. `double_jump_available` should be changed only by the pressing of jump while midair, or by the player being on the ground and there being no jump input.
+When the player is on the ground and idle, the `double_jump_available` flag should be enabled.
 
-Find the code snippet that handles the condition of no jump input:
+In `Player.gd`, add the following overriding function:
 
-    if not input_table[Constants.PlayerInput.GBA_A] and player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
-
-Replace the entire conditional block with the following:
-
-    if not input_table[Constants.PlayerInput.GBA_A]:
-        if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
-            player.jump_available = true
-            player.double_jump_available = true
-        elif player.double_jump_available:
-            player.jump_available = true
+    func process_unit(delta):
+        if unit_conditions[Constants.UnitCondition.IS_ON_GROUND] and unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE:
+            double_jump_available = true
+        .process_unit(delta)
