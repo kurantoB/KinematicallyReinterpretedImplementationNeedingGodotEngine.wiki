@@ -193,7 +193,7 @@ In the `match action_num:` block of `execute_actions()`, add the relevant matche
     Constants.ActionType.DASH:
         dash()
 
-Finally, back in `Constants.gd`, add locate the `UnitSprites` dictionary and the `UnitType.PLAYER` dictionary within, and add the following entry:
+Finally, back in `Constants.gd`, locate the `UnitSprites` dictionary and the `UnitType.PLAYER` dictionary within, and add the following entry:
 
     "Dash": [true, ["Dash"]],
 
