@@ -29,11 +29,11 @@ Now we want to disable the "can double-jump" flag once the player double-jumps. 
 
 ## 3. Re-enabling double-jump
 
-When the player is on the ground and idle, the `double_jump_available` flag should be enabled.
+When the player is on the ground and idle, the `double_jump_available` flag should be enabled. We can do this within the `unit.react(delta)` call.
 
 In `Player.gd`, add the following overriding function:
 
-    func process_unit(delta):
+    func react(delta):
         if unit_conditions[Constants.UnitCondition.IS_ON_GROUND] and unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE:
             double_jump_available = true
-        .process_unit(delta)
+        .react(delta)
