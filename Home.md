@@ -93,7 +93,6 @@ Let's take a look at how one simple action is propagated through the game logic,
     * The `actions` dictionary in `Unit.gd` is updated to have its `JUMP` action type mapped to `true`. In other words, we're setting the "jump" flag for this unit for this frame.
     * `CURRENT_ACTION` is set to `JUMPING`
     * `IS_ON_GROUND` is set to `false`
-    * One extra Player field to be aware of is `jump_available`, and it's to ensure that the game doesn't recognize any subsequent jump command until the player presses it again while on the ground. (You don't want to have the player jump again upon contact with the ground despite not having released the key.)
 5. `process_unit()` in `Unit.gd` is called. Think of this function as the unit "declaring its intention." In other words, the movement speed is set according to the actions the unit is taking this frame, without taking the environment (i.e. the stage) into account just yet.
   The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where we check each action type available for this unit type to see if the unit is taking the action this frame. Since we're jumping this frame, we have a function that handles it: the `jump()` function in `Unit.gd`. This is a special case in that jumping is assumed to be universal across all unit types - any action that is specific to a particular unit type should be handled in said unit type's respective class.
     * We update the unit's `v_speed` (vertical speed).
