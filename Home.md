@@ -102,9 +102,10 @@ Let's take a look at how one simple action is propagated through the game logic,
 7. The unit `react()`s and executes on the movement speed (i.e. the `v_speed` and `h_speed`) it ends up with at this point. We arrive at its new `pos` vector (which is distinguished from `position` in that `pos` is in grid space instead of world space).
   1 unit of grid space is equal to the number of pixels defined by `GRID_SIZE` in `Constants.gd`. Grid space shares the same origin with world space, although contrary to world space, the y value increases from bottom to top. **All measurements and calculations in KRINGE are done in grid space.**
 8. Finally, `StageEnvironment`'s `interact_post()` is called on the unit - the function stems from a bug which is fixed by repositioning the unit to somewhere above the ground level when it ended up below ground level somehow (for example, when going from a flat surface onto a steep slope).
-9. Here are the unit's resulting conditions. Note: `handle_player_input()` isn't necessarily the only place where unit conditions are changed. It's possible for `process_unit()` and `interact()` to change them as well.
+9. Here are the unit's resulting conditions.
     * `CURRENT_ACTION` = `JUMPING`
     * `IS_ON_GROUND` = `false`
+    Note: `handle_player_input()` isn't necessarily the only place where unit conditions are changed. It's possible for `process_unit()` and `interact()` to change them as well.
 
 ## Exercises
 
