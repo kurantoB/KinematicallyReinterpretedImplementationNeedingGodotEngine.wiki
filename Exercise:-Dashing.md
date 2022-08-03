@@ -88,9 +88,9 @@ Moving on to the `handle_player_input()` function in `GameScene.gd`:
 The different code paths for handling dashing are as follows:
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is `true`
    - In this scenario, the player is on the ground and not in the middle of moving or dashing.
-   - Register a dash action if the dash timer has been started and is still active and the directional input matches the player's `dash_facing` direction.
+   - Register a dash action if the dash timer has been started and is still active and the input direction matches the player's `dash_facing` direction.
    - Restart the dash timer.
-   - Assign the player's `dash_facing` as the directional input.
+   - Assign the player's `dash_facing` as the input direction.
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is `false`
    - Here, the player is midair and not in the middle of moving or dashing.
    - Register a normal move action.
@@ -99,16 +99,16 @@ The different code paths for handling dashing are as follows:
    - Here, the player is on the ground and in the middle of moving.
    - Register a normal move action.
    - Restart the dash timer.
-   - Assign the player's `dash_facing` as the directional input.
+   - Assign the player's `dash_facing` as the input direction.
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is `false`
    - Here, the player is midair and in the middle of moving.
    - Register a normal move action.
    - Reset the dash timer.
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `DASHING`
    - Here, the player is on the ground and in the middle of dashing.
-   - Register a normal move action if the directional input does not match the player's `dash_facing` direction. Otherwise, register a dash action.
+   - Register a normal move action if the input direction does not match the player's `dash_facing` direction. Otherwise, register a dash action.
    - Restart the dash timer.
-   - Assign the player's `dash_facing` as the directional input.
+   - Assign the player's `dash_facing` as the input direction.
  - If `CURRENT_ACTION` is `JUMPING`
    - Here, the player is midair and in the middle of jumping.
    - Register a normal move action.
@@ -126,17 +126,12 @@ Replace the above block with all of the below:
     if player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE:
         if player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.IDLE:
             if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
-                if (player.timer_actions[Constants.ActionType.DASH] > 0 and (
-                    player.dash_facing == Constants.DIRECTION.LEFT and dir_input == Constants.PlayerInput.LEFT
-                    or player.dash_facing == Constants.DIRECTION.RIGHT and dir_input == Constants.PlayerInput.RIGHT)):
+                if player.timer_actions[Constants.ActionType.DASH] > 0 and player.dash_facing == input_dir:
                     player.handle_input_dash()
                 else:
                     player.handle_input_move()
                 player.set_timer_action(Constants.ActionType.DASH)
-                if dir_input == Constants.PlayerInput.LEFT:
-                    player.dash_facing = Constants.DIRECTION.LEFT
-                elif dir_input == Constants.PlayerInput.RIGHT:
-                    player.dash_facing = Constants.DIRECTION.RIGHT
+                player.dash_facing = input_dir
             else:
                 player.handle_input_move()
                 player.reset_timer_action(Constants.ActionType.DASH)
@@ -144,23 +139,17 @@ Replace the above block with all of the below:
             player.handle_input_move()
             if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
                 player.set_timer_action(Constants.ActionType.DASH)
-                if dir_input == Constants.PlayerInput.LEFT:
-                    player.dash_facing = Constants.DIRECTION.LEFT
-                elif dir_input == Constants.PlayerInput.RIGHT:
-                    player.dash_facing = Constants.DIRECTION.RIGHT
+                player.dash_facing = input_dir
             else:
                 player.reset_timer_action(Constants.ActionType.DASH)
         else:
-            if (player.facing == Constants.DIRECTION.LEFT and dir_input == Constants.PlayerInput.RIGHT
-                or player.facing == Constants.DIRECTION.RIGHT and dir_input == Constants.PlayerInput.LEFT):
+            if (player.facing == Constants.Direction.LEFT and input_dir == Constants.Direction.RIGHT
+                or player.facing == Constants.Direction.RIGHT and input_dir == Constants.Direction.LEFT):
                 player.handle_input_move()
             else:
                 player.handle_input_dash()
             player.set_timer_action(Constants.ActionType.DASH)
-            if dir_input == Constants.PlayerInput.LEFT:
-                player.dash_facing = Constants.DIRECTION.LEFT
-            elif dir_input == Constants.PlayerInput.RIGHT:
-                player.dash_facing = Constants.DIRECTION.RIGHT
+            player.dash_facing = input_dir
     elif player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.JUMPING:
         player.handle_input_move()
         player.reset_timer_action(Constants.ActionType.DASH)
