@@ -27,7 +27,7 @@ The base node in `SandboxScene.tscn` has a script `res://Scripts/GameScene.gd` a
 
 ### Mapping Stage Element Types to TileSet Elements
 
-`Constants.gd` contains a dictionary `TileSetMapElems` that maps each tile set name a to sub-dictionary that maps `MAP_ELEM_TYPES` to a list of tile indices (the value type returned by TileMap's `get_cellv()`) of the tile set you're using. This dictionary is used to determine which stage element each specific tile in your tile map corresponds to. Here's a rundown of the different elements:
+`Constants.gd` contains a dictionary `TILE_SET_MAP_ELEMS` that maps each tile set name a to sub-dictionary that maps `MAP_ELEM_TYPES` to a list of tile indices (the value type returned by TileMap's `get_cellv()`) of the tile set you're using. This dictionary is used to determine which stage element each specific tile in your tile map corresponds to. Here's a rundown of the different elements:
 * `SQUARE` - collision box that takes up the full tile
 * `SLOPE_LEFT` - 1x1 ramp that spans one tile corner to corner, left-right incline
 * `SLOPE_RIGHT` - 1x1 ramp that spans one tile corner to corner, right-left incline
@@ -51,9 +51,9 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 ## Making a Custom Level
 
 * If you're using a custom tile set, save it in `res://Tile Sets/`.
-  * In `res://Scripts/Constants.gd`, make a new entry in the `TileSetMapElems` dictionary for your custom tile set
-* Make a new scene and attach `res://Scripts/GameScene.gd`. Set the "Tile Set Name" property to the corresponding tile set name in `TileSetMapElems` in `Constants.gd`.
-* Make a TileMap child node to your root node. It must be named _Stage_. Build your tile map using the tile set corresponding to the `TileSetMapElems` entry referenced by "Tile Set Name". Note: only put stage elements into this tile map, no background elements, etc.
+  * In `res://Scripts/Constants.gd`, make a new entry in the `TILE_SET_MAP_ELEMS ` dictionary for your custom tile set
+* Make a new scene and attach `res://Scripts/GameScene.gd`. Set the "Tile Set Name" property to the corresponding tile set name in `TILE_SET_MAP_ELEMS ` in `Constants.gd`.
+* Make a TileMap child node to your root node. It must be named _Stage_. Build your tile map using the tile set corresponding to the `TILE_SET_MAP_ELEMS ` entry referenced by "Tile Set Name". Note: only put stage elements into this tile map, no background elements, etc.
 * Add a player instance under your root node. It must be named _Player_. (The boilerplate resource is `res://Units/Player.tscn`, which you are free to edit and customize.)
 * Add a _Camera2D_ object as a child of the player instance, which will be the main camera. It must be named _Camera2D_.
 
