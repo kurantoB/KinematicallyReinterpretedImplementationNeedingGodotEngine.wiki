@@ -117,6 +117,7 @@ The different code paths for handling dashing are as follows:
 
 Find the part of the code where the conditions for registering a move action are checked:
 
+    # if action-idle or action-jumping
     if (player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE
     or player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.JUMPING):
         # set move
@@ -124,6 +125,7 @@ Find the part of the code where the conditions for registering a move action are
 
 Replace the above block with all of the below:
 
+    # if action-idle
     if player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE:
         if player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.IDLE:
             if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
