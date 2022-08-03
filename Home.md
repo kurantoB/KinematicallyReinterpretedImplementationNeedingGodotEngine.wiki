@@ -105,7 +105,7 @@ Let's take a look at how one simple action is propagated through the game logic,
 9. Here are the unit's resulting conditions.
     * `CURRENT_ACTION` = `JUMPING`
     * `IS_ON_GROUND` = `false`
-    Note: `handle_player_input()` isn't necessarily the only place where unit conditions are changed. It's possible for `process_unit()` and `interact()` to change them as well.
+> Note: `handle_player_input()` isn't necessarily the only place where unit conditions are changed. It's possible for `process_unit()` and `interact()` to change them as well.
 
 ## Exercises
 
