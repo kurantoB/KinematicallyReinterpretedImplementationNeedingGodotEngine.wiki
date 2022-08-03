@@ -98,7 +98,7 @@ The different code paths for handling dashing are as follows:
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is `true`
    - Here, the player is on the ground and in the middle of moving.
    - Register a normal move action.
-   - Restart the dash timer if the directional input does not match the player's `facing` direction.
+   - Restart the dash timer.
    - Assign the player's `dash_facing` as the directional input.
  - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is `false`
    - Here, the player is midair and in the middle of moving.
@@ -143,9 +143,7 @@ Replace the above block with all of the below:
         elif player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.MOVING:
             player.handle_input_move()
             if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
-                if (player.facing == Constants.DIRECTION.LEFT and dir_input == Constants.PlayerInput.RIGHT
-                    or player.facing == Constants.DIRECTION.RIGHT and dir_input == Constants.PlayerInput.LEFT):
-                    player.set_timer_action(Constants.ActionType.DASH)
+                player.set_timer_action(Constants.ActionType.DASH)
                 if dir_input == Constants.PlayerInput.LEFT:
                     player.dash_facing = Constants.DIRECTION.LEFT
                 elif dir_input == Constants.PlayerInput.RIGHT:
