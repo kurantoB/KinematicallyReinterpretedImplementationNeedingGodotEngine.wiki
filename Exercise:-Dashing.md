@@ -41,7 +41,7 @@ There are a few things to add to `Unit.gd` to accommodate this timer:
            assert(action in Constants.ACTION_TIMERS[unit_type].keys())
            timer_actions[action] = 0
 
- - A function to attempt an action within context of its corresponding timer (Note: we won't be calling this for dashing, but this function is handy to have in case you make a new action that has a cool-down):
+ - (Optional) A function to attempt an action within context of its corresponding timer (Note: we won't be calling this for dashing, but this function is handy to have in case you make a new action that has a cool-down):
 
        func do_with_timeout(action : int):
            if timer_actions[action] == 0:
