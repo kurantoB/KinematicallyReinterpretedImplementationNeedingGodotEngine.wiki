@@ -146,8 +146,7 @@ Replace the above block with all of the below:
             else:
                 player.reset_timer_action(Constants.ActionType.DASH)
         else:
-            if (player.facing == Constants.Direction.LEFT and input_dir == Constants.Direction.RIGHT
-                or player.facing == Constants.Direction.RIGHT and input_dir == Constants.Direction.LEFT):
+            if player.facing != input_dir:
                 player.handle_input_move()
             else:
                 player.handle_input_dash()
