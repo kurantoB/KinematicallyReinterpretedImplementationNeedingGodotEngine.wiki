@@ -22,7 +22,7 @@ with
 
     not (not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND] and not player.double_jump_available)
 
-Now we want to disable the "can double-jump" flag once the player double-jumps. In the code block handled by the `elif`, add the following lines. Make sure to add it before the call to set `IS_ON_GROUND` to false:
+Now we want to disable the "can double-jump" flag once the player double-jumps. In the execution block handled by the `if`, add the following lines.
 
     if not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
         player.double_jump_available = false
