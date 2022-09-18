@@ -24,7 +24,8 @@ with
 
 Now we want to disable the "can double-jump" flag once the player double-jumps. In the execution block handled by the `if`, add the following lines.
 
-    if not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
+    if (input_table[Constants.PlayerInput.GBA_A][I_T_JUST_PRESSED]
+    and not player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]):
         player.double_jump_available = false
 
 ## 3. Re-enabling double-jump
