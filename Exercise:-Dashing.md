@@ -125,7 +125,7 @@ Find the part of the code where the conditions for registering a move action are
     if (player.get_current_action() == Constants.UnitCurrentAction.IDLE
     or player.get_current_action() == Constants.UnitCurrentAction.JUMPING):
         # set move
-        player.handle_input_move()
+        player.set_action(Constants.ActionType.MOVE)
 
 Replace the above block with all of the below:
 
@@ -134,16 +134,16 @@ Replace the above block with all of the below:
         if player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.IDLE:
             if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
                 if player.timer_actions[Constants.ActionType.DASH] > 0 and player.dash_facing == input_dir:
-                    player.handle_input_dash()
+                    player.set_action(Constants.ActionType.DASH)
                 else:
-                    player.handle_input_move()
+                    player.set_action(Constants.ActionType.MOVE)
                 player.set_timer_action(Constants.ActionType.DASH)
                 player.dash_facing = input_dir
             else:
-                player.handle_input_move()
+                player.set_action(Constants.ActionType.MOVE)
                 player.reset_timer_action(Constants.ActionType.DASH)
         elif player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.MOVING:
-            player.handle_input_move()
+            player.set_action(Constants.ActionType.MOVE)
             if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
                 player.set_timer_action(Constants.ActionType.DASH)
                 player.dash_facing = input_dir
@@ -151,13 +151,13 @@ Replace the above block with all of the below:
                 player.reset_timer_action(Constants.ActionType.DASH)
         else:
             if player.facing != input_dir:
-                player.handle_input_move()
+                player.set_action(Constants.ActionType.MOVE)
             else:
-                player.handle_input_dash()
+                player.set_action(Constants.ActionType.DASH)
             player.set_timer_action(Constants.ActionType.DASH)
             player.dash_facing = input_dir
     elif player.get_current_action() == Constants.UnitCurrentAction.JUMPING:
-        player.handle_input_move()
+        player.set_action(Constants.ActionType.MOVE)
         player.reset_timer_action(Constants.ActionType.DASH)
 
 Locate the check which detects if the moving status should be set to `IDLE`:
