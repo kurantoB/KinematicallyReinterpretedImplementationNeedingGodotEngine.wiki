@@ -65,12 +65,17 @@ Some more changes needed in `Constants.gd`:
  - Add `DASHING` to the `UnitMovingStatus` enum.
  - Add const `DASH_SPEED` near where `UNIT_TYPE_MOVE_SPEEDS` is defined. For simplicity's sake, it can be a standalone float instead of a dictionary. Make it a value that's greater than `PLAYER` move speed.
 
-In `Player.gd`, make a function to handle dash inputs that have registered, similar to handle_input_move() in `Unit.gd`:
+In `Player.gd`, make a function to handle dashing during the `process_unit()` phase. Set the moving status and target move speed accordingly:
 
-    func handle_input_dash():
-        set_action(Constants.ActionType.DASH)
+    func dash():
         set_unit_condition(Constants.UnitCondition.MOVING_STATUS, Constants.UnitMovingStatus.DASHING)
         target_move_speed = Constants.DASH_SPEED
+        set_sprite("Dash")
+
+In the `match action_num:` block of `execute_actions()`, add the relevant matcher:
+
+    Constants.ActionType.DASH:
+        dash()
 
 We also need another field in Player to keep track of the direction that we will check during the second press of a direction to see if they match:
 
@@ -172,15 +177,7 @@ Open the Player scene: `res://Units/Player.tscn` and add an AnimatedSprite child
 
 There's an animation resource for dashing already prepared: `res://Graphics/Animations/PlayerDash.tres`. Load it into the AnimatedSprite.
 
-In `Player.gd`, make a function to handle dashing during the `process_unit()` phase. Simply do the sprite swap here:
-
-    func dash():
-        set_sprite("Dash")
-
-In the `match action_num:` block of `execute_actions()`, add the relevant matcher:
-
-    Constants.ActionType.DASH:
-        dash()
+In `Player.gd`’s `dash()` function, simply do the sprite swap: `set_sprite("Dash”)`
 
 Finally, back in `Constants.gd`, locate the `UNIT_SPRITES` dictionary and the `UnitType.PLAYER` dictionary within, and add the following entry:
 
