@@ -70,7 +70,6 @@ In `Player.gd`, make a function to handle dashing during the `process_unit()` ph
     func dash():
         set_unit_condition(Constants.UnitCondition.MOVING_STATUS, Constants.UnitMovingStatus.DASHING)
         target_move_speed = Constants.DASH_SPEED
-        set_sprite("Dash")
 
 In the `match action_num:` block of `execute_actions()`, add the relevant matcher:
 
