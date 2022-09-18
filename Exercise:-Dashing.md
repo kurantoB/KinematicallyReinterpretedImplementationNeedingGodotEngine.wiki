@@ -118,15 +118,15 @@ The different code paths for handling dashing are as follows:
 Find the part of the code where the conditions for registering a move action are checked:
 
     # if action-idle or action-jumping
-    if (player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE
-    or player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.JUMPING):
+    if (player.get_current_action() == Constants.UnitCurrentAction.IDLE
+    or player.get_current_action() == Constants.UnitCurrentAction.JUMPING):
         # set move
         player.handle_input_move()
 
 Replace the above block with all of the below:
 
     # if action-idle
-    if player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE:
+    if player.get_current_action() == Constants.UnitCurrentAction.IDLE:
         if player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.IDLE:
             if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
                 if player.timer_actions[Constants.ActionType.DASH] > 0 and player.dash_facing == input_dir:
@@ -152,7 +152,7 @@ Replace the above block with all of the below:
                 player.handle_input_dash()
             player.set_timer_action(Constants.ActionType.DASH)
             player.dash_facing = input_dir
-    elif player.unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.JUMPING:
+    elif player.get_current_action() == Constants.UnitCurrentAction.JUMPING:
         player.handle_input_move()
         player.reset_timer_action(Constants.ActionType.DASH)
 
