@@ -34,6 +34,6 @@ When the player is on the ground and idle, the `double_jump_available` flag shou
 In `Player.gd`, add the following overriding function:
 
     func react(delta):
-        if unit_conditions[Constants.UnitCondition.IS_ON_GROUND] and unit_conditions[Constants.UnitCondition.CURRENT_ACTION] == Constants.UnitCurrentAction.IDLE:
+        if unit_conditions[Constants.UnitCondition.IS_ON_GROUND] and get_current_action() == Constants.UnitCurrentAction.IDLE:
             double_jump_available = true
         .react(delta)
