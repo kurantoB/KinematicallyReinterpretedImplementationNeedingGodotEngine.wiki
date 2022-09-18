@@ -91,10 +91,10 @@ Let's take a look at how one simple action is propagated through the game logic,
 4. Player input is handled in `handle_player_input()` in `GameScene.gd`. 
   By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
     * The `actions` dictionary in `Unit.gd` is updated to have its `JUMP` action type mapped to `true`. In other words, we're setting the "jump" flag for this unit for this frame.
-    * `CURRENT_ACTION` is set to `JUMPING`
-    * `IS_ON_GROUND` is set to `false`
 5. `process_unit()` in `Unit.gd` is called. Think of this function as the unit "declaring its intention." In other words, the movement speed is set according to the actions the unit is taking this frame, without taking the environment (i.e. the stage) into account just yet.
   The `execute_actions()` function of both `Player.gd` and `Unit.gd` is called. Here is where we check each action type available for this unit type to see if the unit is taking the action this frame. Since we're jumping this frame, we have a function that handles it: the `jump()` function in `Unit.gd`. This is a special case in that jumping is assumed to be universal across all unit types - any action that is specific to a particular unit type should be handled in said unit type's respective class.
+    * `CURRENT_ACTION` is set to `JUMPING`
+    * `IS_ON_GROUND` is set to `false`
     * We update the unit's `v_speed` (vertical speed).
     * We set the unit's sprite to the Sprite node indicated by the 0 array index of the "Jump" node list, as defined in `UNIT_SPRITES` in `Constants.gd`. In this case, it's the _Jump1_ node in the Player scene.
 6. `interact()` in `StageEnvironment.gd` is called on the unit. Here, we take the unit, which already "declared its intention" via its updated movement speed, and apply gravity and collision calculations to it. The result is a new movement speed (which may or may not end up being the same.)
