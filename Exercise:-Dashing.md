@@ -80,7 +80,7 @@ We also need another field in Player to keep track of the direction that we will
 
     var dash_facing : int
 
-Since `target_move_speed` now varies depending on whether the unit is dashing, it now also needs to be set in `Unit.gd`'s `handle_input_move()` to the normal move speed as opposed to dash speed:
+Since `target_move_speed` now varies depending on whether the unit is dashing, it now also needs to be set in `Unit.gd`'s `move()` to the normal move speed as opposed to dash speed:
 
     target_move_speed = Constants.UNIT_TYPE_MOVE_SPEEDS[unit_type]
 
