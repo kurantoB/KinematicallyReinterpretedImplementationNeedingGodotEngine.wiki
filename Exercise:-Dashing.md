@@ -103,8 +103,10 @@ The different code paths for handling the movement input are as follows:
      - Register a `DASH` action if the input direction matches the player's `facing` direction. Otherwise, register a `MOVE` action.
    - Update the player's `dash_facing` direction to be the input direction, and set the dash timer to its max duration.
  - If not `IS_ON_GROUND`
-   - Player is not on the ground.
-   - Register a `MOVE` action and void the dash timer by setting its duration to zero.
+   - If `MOVING_STATUS` is `DASHING` and the input direction matches the player's `facing` direction and the player has lateral velocity
+     - Register a `DASH` action.
+   - If not
+     - Register a `MOVE` action and void the dash timer by setting it to zero.
  - Update the player's `facing` direction to be the input direction.
 
 Find the part of the code where the conditions for registering a move action are checked:
@@ -135,8 +137,13 @@ Replace the above block with all of the below:
         player.dash_facing = input_dir
         player.set_timer_action(Constants.ActionType.DASH)
     else:
-        player.set_action(Constants.ActionType.MOVE)
-        player.reset_timer_action(Constants.ActionType.DASH)
+        if (player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.DASHING
+        and input_dir == player.facing
+        and player.h_speed != 0):
+            player.set_action(Constants.ActionType.DASH)
+        else:
+            player.set_action(Constants.ActionType.MOVE)
+            player.reset_timer_action(Constants.ActionType.DASH)
     # set facing
     player.facing = input_dir
 
