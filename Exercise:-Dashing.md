@@ -90,34 +90,22 @@ Moving on to the `handle_player_input()` function in `GameScene.gd`:
 
        if input_table[Constants.PlayerInput.LEFT][I_T_PRESSED] or input_table[Constants.PlayerInput.RIGHT][I_T_PRESSED]:
 
-The different code paths for handling dashing are as follows:
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is `true`
-   - In this scenario, the player is on the ground and not in the middle of moving or dashing.
-   - Register a dash action if the dash timer has been started and is still active and the input direction matches the player's `dash_facing` direction.
-   - Restart the dash timer.
-   - Assign the player's `dash_facing` as the input direction.
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `IDLE` and `IS_ON_GROUND` is `false`
-   - Here, the player is midair and not in the middle of moving or dashing.
-   - Register a normal move action.
-   - Reset the dash timer.
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is `true`
-   - Here, the player is on the ground and in the middle of moving.
-   - Register a normal move action.
-   - Restart the dash timer.
-   - Assign the player's `dash_facing` as the input direction.
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `MOVING` and `IS_ON_GROUND` is `false`
-   - Here, the player is midair and in the middle of moving.
-   - Register a normal move action.
-   - Reset the dash timer.
- - If `CURRENT_ACTION` is `IDLE` and `MOVING_STATUS` is `DASHING`
-   - Here, the player is on the ground and in the middle of dashing.
-   - Register a normal move action if the input direction does not match the player's `dash_facing` direction. Otherwise, register a dash action.
-   - Restart the dash timer.
-   - Assign the player's `dash_facing` as the input direction.
- - If `CURRENT_ACTION` is `JUMPING`
-   - Here, the player is midair and in the middle of jumping.
-   - Register a normal move action.
-   - Reset the dash timer.
+The different code paths for handling the movement input are as follows:
+ - If `IS_ON_GROUND`
+   - If `MOVING_STATUS` is `IDLE`
+     - The player is on the ground and not in the middle of moving or dashing.
+     - Register a `DASH` action if the dash timer has been started and is still active and the input direction matches the player's `dash_facing` direction. Otherwise, register a `MOVE` action.
+   - If `MOVING_STATUS` is `MOVING`
+     - The player is on the ground and in the middle of moving.
+     - Register a `MOVE` action.
+   - If `MOVING_STATUS` is neither of the above
+     - `MOVING_STATUS` can only be `DASHING`. The player is on the ground and in the middle of dashing.
+     - Register a `DASH` action if the input direction matches the player's `facing` direction. Otherwise, register a `MOVE` action.
+   - Update the player's `dash_facing` direction to be the input direction, and set the dash timer to its max duration.
+ - If not `IS_ON_GROUND`
+   - Player is not on the ground.
+   - Register a `MOVE` action and void the dash timer by setting its duration to zero.
+ - Update the player's `facing` direction to be the input direction.
 
 Find the part of the code where the conditions for registering a move action are checked:
 
@@ -126,39 +114,31 @@ Find the part of the code where the conditions for registering a move action are
     or player.get_current_action() == Constants.UnitCurrentAction.JUMPING):
         # set move
         player.set_action(Constants.ActionType.MOVE)
+        # set facing
+        player.facing = input_dir
 
 Replace the above block with all of the below:
 
-    # if action-idle
-    if player.get_current_action() == Constants.UnitCurrentAction.IDLE:
+    if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
         if player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.IDLE:
-            if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
-                if player.timer_actions[Constants.ActionType.DASH] > 0 and player.dash_facing == input_dir:
-                    player.set_action(Constants.ActionType.DASH)
-                else:
-                    player.set_action(Constants.ActionType.MOVE)
-                player.set_timer_action(Constants.ActionType.DASH)
-                player.dash_facing = input_dir
+            if player.timer_actions[Constants.ActionType.DASH] > 0 and player.dash_facing == input_dir:
+                player.set_action(Constants.ActionType.DASH)
             else:
                 player.set_action(Constants.ActionType.MOVE)
-                player.reset_timer_action(Constants.ActionType.DASH)
         elif player.unit_conditions[Constants.UnitCondition.MOVING_STATUS] == Constants.UnitMovingStatus.MOVING:
             player.set_action(Constants.ActionType.MOVE)
-            if player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
-                player.set_timer_action(Constants.ActionType.DASH)
-                player.dash_facing = input_dir
-            else:
-                player.reset_timer_action(Constants.ActionType.DASH)
         else:
-            if player.facing != input_dir:
-                player.set_action(Constants.ActionType.MOVE)
-            else:
+            if player.facing == input_dir:
                 player.set_action(Constants.ActionType.DASH)
-            player.set_timer_action(Constants.ActionType.DASH)
-            player.dash_facing = input_dir
-    elif player.get_current_action() == Constants.UnitCurrentAction.JUMPING:
+            else:
+                player.set_action(Constants.ActionType.MOVE)
+        player.dash_facing = input_dir
+        player.set_timer_action(Constants.ActionType.DASH)
+    else:
         player.set_action(Constants.ActionType.MOVE)
         player.reset_timer_action(Constants.ActionType.DASH)
+    # set facing
+    player.facing = input_dir
 
 Locate the check which detects if the moving status should be set to `IDLE`:
 
