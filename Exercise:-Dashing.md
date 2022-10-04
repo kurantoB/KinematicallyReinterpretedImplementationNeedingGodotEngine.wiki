@@ -163,7 +163,10 @@ Open the Player scene: `res://Units/Player.tscn` and add an AnimatedSprite child
 
 There's an animation resource for dashing already prepared: `res://Graphics/Animations/PlayerDash.tres`. Load it into the AnimatedSprite.
 
-In `Player.gd`’s `dash()` function, simply do the sprite swap: `set_sprite("Dash”)`
+In `Player.gd`’s `dash()` function do the sprite swap if the unit is grounded:
+
+    if unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
+        set_sprite("Dash”)
 
 Finally, back in `Constants.gd`, locate the `UNIT_SPRITES` dictionary and the `UnitType.PLAYER` dictionary within, and add the following entry:
 
