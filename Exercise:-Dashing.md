@@ -166,7 +166,7 @@ There's an animation resource for dashing already prepared: `res://Graphics/Anim
 In `Player.gd`’s `dash()` function do the sprite swap if the unit is grounded:
 
     if unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
-        set_sprite("Dash”)
+        set_sprite("Dash")
 
 Finally, back in `Constants.gd`, locate the `UNIT_SPRITES` dictionary and the `UnitType.PLAYER` dictionary within, and add the following entry:
 
