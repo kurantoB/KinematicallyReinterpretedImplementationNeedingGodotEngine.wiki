@@ -51,7 +51,7 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 ## Making a Custom Level
 
 * If you're using a custom tile set, save it in `res://Tile Sets/`.
-  * In `res://Scripts/Constants.gd`, make a new entry in the `TILE_SET_MAP_ELEMS ` dictionary for your custom tile set
+  * In `res://Scripts/Constants.gd`, make a new entry in the `TILE_SET_MAP_ELEMS` dictionary for your custom tile set
 * Make a new scene and attach `res://Scripts/GameScene.gd`. Set the "Tile Set Name" script variable to the corresponding tile set name in `TILE_SET_MAP_ELEMS ` in `Constants.gd`.
 * Make a TileMap child node to your root node. It must be named _Stage_. Build your tile map using the tile set corresponding to the `TILE_SET_MAP_ELEMS ` entry referenced by "Tile Set Name". Note: only put stage elements into this tile map, no background elements, etc.
 * Add a player instance under your root node. It must be named _Player_. (The boilerplate resource is `res://Units/Player.tscn`, which you are free to edit and customize.)
