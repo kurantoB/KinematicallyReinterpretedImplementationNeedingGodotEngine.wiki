@@ -14,7 +14,7 @@ In GameScene's `handle_player_input()` find where the jump input is handled:
 
     if input_table[Constants.PlayerInput.GBA_A][I_T_PRESSED]:
 
-Since our conditions for registering a jump now extends beyond whether or not the player is on the ground, we should replace that condition. Instead of discarding the jump input when the player is midair, we discard it when the player is midair and does not have double jump available. In the `elif` clause, replace
+Since our conditions for registering a jump now extends beyond whether or not the player is on the ground, we should replace that condition. Instead of discarding the jump input when the player is midair, we discard it when the player is midair and does not have double jump available. In the conditional clause, replace
 
     player.unit_conditions[Constants.UnitCondition.IS_ON_GROUND]
 
