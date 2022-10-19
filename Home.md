@@ -55,7 +55,7 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 * Make a new scene and attach `res://Scripts/GameScene.gd`. Set the "Tile Set Name" script variable to the corresponding tile set name in `TILE_SET_MAP_ELEMS ` in `Constants.gd`.
 * Make a TileMap child node to your root node. It must be named _Stage_. Build your tile map using the tile set corresponding to the `TILE_SET_MAP_ELEMS ` entry referenced by "Tile Set Name". Note: only put stage elements into this tile map, no background elements, etc.
 * Add a player instance under your root node. It must be named _Player_. (The boilerplate resource is `res://Units/Player.tscn`, which you are free to edit and customize.)
-* Add a _Camera2D_ object as a child of the player instance, which will be the main camera. It must be named _Camera2D_.
+* Add a _Camera2D_ object as a child of the player instance, which will be the main camera. It must be named _Camera2D_. The viewport will shift when the player changes their facing direction. You can configure its smoothing in the editor.
 
 ## Defining a Custom Unit
 
