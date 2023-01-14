@@ -147,13 +147,13 @@ Replace the above block with all of the below:
     # set facing
     player.facing = input_dir
 
-Locate the check which detects if the moving status should be set to `IDLE`:
+In `Unit.gd`, locate the check in `reset_current_action()` which determines whether`MOVING_STATUS` should be set to `IDLE`:
 
-    if not player.actions[Constants.ActionType.MOVE]:
+    if not actions[scene.Constants.ActionType.MOVE]:
 
 Add an additional check for `DASH`:
 
-    if not player.actions[Constants.ActionType.MOVE] and not player.actions[Constants.ActionType.DASH]:
+    if not actions[scene.Constants.ActionType.MOVE] and not actions[Constants.ActionType.DASH]:
 
 Now, you should be able to dash when you run the game. We're still missing the dash animation, so let's tackle that in the next section.
 
