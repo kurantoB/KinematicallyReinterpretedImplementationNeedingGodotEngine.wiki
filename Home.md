@@ -62,7 +62,7 @@ Towards the end of `Constants.gd`, you'll see several constants that affect game
 A unit follows an archetype, which comes with its own archetype-specific properties, behaviors, and sprites.
 
 * `res://Units/` exists to house unit archetypes. In your custom unit scene root node (which should be a Node2D), attach your custom unit script from the `res://Scripts/Units/` directory. Like `Player.gd`, it should inherit from `res://Scripts/Unit.gd`. (If you're editing `res://Units/Player.tscn` itself, then you'd want to be editing `res://Scripts/Units/Player.gd`.)
-  * `Unit.gd` consumes an int parameter "Unit Type", which for _Player_ would be set to 0. If you're making a non-player unit, you'd need to define the unit type in `Constants.gd` and set this parameter to the int representing its `UnitType` enum value in `Constants.gd`.
+  * `Unit.gd` consumes an int parameter "Unit Type", which for _Player_ would be set to `0`. If you're making a non-player unit, you'd need to define the unit type in `Constants.gd` and set this parameter to the int representing its `UnitType` enum value in `Constants.gd`.
 * The root node's children are the Sprites and AnimatedSprites that belong to this unit type. The next section includes a description of how to bind them to your custom unit type.
 
 ### `UnitType` in `Constants.gd`
