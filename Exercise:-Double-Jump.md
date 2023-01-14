@@ -2,7 +2,7 @@
 
 _Click for video_
 
-Let's implement double-jumping within the boilerplate framework. Simply put, double-jumping allows for one extra jump while in midair, after your initial jump. It's just like a normal jump, except done from mid-air.
+Let's implement double-jumping within the boilerplate framework. Simply put, double-jumping allows for one extra jump while in midair, after your initial jump.
 
 ## 1. The "double-jump available" flag
 
