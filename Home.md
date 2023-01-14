@@ -23,7 +23,7 @@ If you run the project straight out of the box, you can control the player throu
 
 SandboxScene's _Player_ node is an instance of `res://Units/Player.tscn`. _Player_ has a script that inherits from `res://Scripts/Unit.gd`. The one exported field for all units is `unit_type`, which in the player's case is set to `0` for `PLAYER`.
 
-The base node in `SandboxScene.tscn` has a script `res://Scripts/GameScene.gd` and takes a string parameter "Tile Set Name". Here, it is set to "TestTileSet", but you can call it whatever you want as long as it is configured under the same name in `res://Scripts/Constants.gd`.
+The base node in `SandboxScene.tscn` has a script `res://Scripts/GameScene.gd` and takes a string parameter "Tile Set Name". Here, it is set to "TestTileSet" - this can a tile set of your choice, provided it is configured under the same name in `res://Scripts/Constants.gd`.
 
 ### Mapping Stage Element Types to TileSet Elements
 
