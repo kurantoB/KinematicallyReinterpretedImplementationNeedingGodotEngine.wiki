@@ -88,7 +88,7 @@ Let's take a look at how one simple action is propagated through the game logic,
     * `MOVING_STATUS` = `IDLE` (This one condition isn't really relevant to our scenario, so we'll ignore it going forward.)
 2. In this frame, the player's input for jumping (Z key) is to be registered.
 3. `_process()`, Godot's default per-frame handler, is called from `res://Scripts/GameScene.gd`. The following steps break down the components of this call.
-4. `reset_actions()` is called on the player unit to provide a blank slate in which to this frame's player actions will be recorded. Next, the base method `handle_input()` is called to register the current frame's unit actions via `handle_player_input()` in `GameScene.gd`.
+4. `reset_actions()` is called on the player unit to provide a blank slate in which this frame's player actions will be recorded. Next, the base method `handle_input()` is called to register the current frame's unit actions via `handle_player_input()` in `GameScene.gd`.
   By default, input is interpreted within the GBA control scheme, so you see constants like `Constants.PlayerInput.GBA_A`, which is mapped to the Z key.
     * The `actions` dictionary in `Unit.gd` is updated to have its `JUMP` action type mapped to `true`. In other words, we're setting the "jump" flag for this unit for this frame.
 5. `process_unit()` in `Unit.gd` is called. Think of this function as the unit "declaring its intention." In other words, the movement speed is set according to the actions the unit is taking this frame, without taking the environment (i.e. the stage) into account just yet.
