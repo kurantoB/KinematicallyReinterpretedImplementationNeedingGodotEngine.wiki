@@ -2,7 +2,7 @@
 
 _Click for video_
 
-Let's implement dashing within the boilerplate framework. Here, we define the dash input as double-tapping in the same direction while grounded.
+Let's implement dashing within the boilerplate framework. Here, we define the dash input as double-tapping and holding in the same direction while grounded.
 
 ## 1. Build an action timer framework to accommodate dashing
 
