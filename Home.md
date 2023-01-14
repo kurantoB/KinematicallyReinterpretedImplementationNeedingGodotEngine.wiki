@@ -21,7 +21,7 @@ If you run the project straight out of the box, you can control the player throu
 
 `res://Scenes/SandboxScene.tscn` contains a TileMap _Stage_ where the building blocks of a level are assembled. The tile set used here is `res://Tile Sets/TestTileSet.tres`.
 
-SandboxScene's _Player_ node is an instance of `res://Units/Player.tscn`. _Player_ has a script that inherits from `res://Scripts/Unit.gd`.
+SandboxScene's _Player_ node is an instance of `res://Units/Player.tscn`. _Player_ has a script that inherits from `res://Scripts/Unit.gd`. The one exported field for all units is `unit_type`, which in the player's case is set to 0 for `PLAYER`.
 
 The base node in `SandboxScene.tscn` has a script `res://Scripts/GameScene.gd` and takes a string parameter "Tile Set Name". Here, it is set to "TestTileSet", but you can call it whatever you want as long as it is configured under the same name in `res://Scripts/Constants.gd`.
 
