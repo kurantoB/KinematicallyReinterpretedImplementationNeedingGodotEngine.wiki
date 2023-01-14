@@ -1,7 +1,3 @@
-[![Click for video](https://img.youtube.com/vi/5bOVoYlSjT0/0.jpg)](https://youtu.be/5bOVoYlSjT0)
-
-_Click for video_
-
 Let's implement double-jumping within the boilerplate framework. Simply put, double-jumping allows for one extra jump while in midair, after your initial jump.
 
 ## 1. The "double-jump available" flag
