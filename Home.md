@@ -96,7 +96,7 @@ Let's take a look at how one simple action is propagated through the game logic,
     * `CURRENT_ACTION` is set to `JUMPING`
     * We update the unit's `v_speed` (vertical speed).
     * `IS_ON_GROUND` is set to `false`
-    * We set the unit's sprite to the Sprite node indicated by the 0 array index of the "Jump" node list, as defined in `UNIT_SPRITES` in `Constants.gd`. In this case, it's the _Jump1_ node in the Player scene.
+    * We set the unit's sprite to the Sprite node indicated by 0th element of the `"Jump"` node list, as defined in `UNIT_SPRITES` in `Constants.gd`. In this case, it's the _Jump1_ node in the Player scene.
 6. `interact()` in `StageEnvironment.gd` is called on the unit. Here, we take the unit, which already "declared its intention" via its updated movement speed, and apply gravity and collision calculations to it. The result is a new movement speed (which may or may not end up being the same.)
   During the first frame of jumping, there isn't much in the way of collisions, so all we're doing is applying 1 frame's worth of gravity to the unit. The slight decrease in the unit's `v_speed` won't accumulate over the next few frames if the player keeps the jump key pressed down because the next `process_unit()` calls would set `v_speed` to whatever the jump value is again.
 7. The unit `react()`s and executes on the movement speed (i.e. the `v_speed` and `h_speed`) it ends up with at this point. We arrive at its new `pos` vector (which is distinguished from `position` in that `pos` is in grid space instead of world space).
