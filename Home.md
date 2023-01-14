@@ -7,7 +7,7 @@ _Click for video_
 
 Kinematically Reinterpreted Implementation Needing Godot Engine (KRINGE for short) is a 2D platformer boilerplate for Godot that supports ramps and one-way platforms (known as "ledges" in the build).
 
-KRINGE is a bare-bones implementation of a platformer with just a single scene and a single unit type which is the player. It leaves room for you to build custom stages with your own assets, as well as customizing different unit types along with their associated behaviors and sprites.
+The bare-bones implementation is just a single scene and a single unit type which is the player, but you can clone other branches (WIP) that have features you need, and guides linked from this wiki page on how to implement additional features. It leaves room for you to build custom stages with your own assets, as well as customizing different unit types along with their associated behaviors and sprites.
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ If you run the project straight out of the box, you can control the player throu
 
 ## Understanding the Assets
 
-`res://Scenes/SandboxScene.tscn` contains a TileMap _Stage_ where the building blocks of a level are assembled. The tile set used here is `res://Tilesets/TestTileSet.tres`.
+`res://Scenes/SandboxScene.tscn` contains a TileMap _Stage_ where the building blocks of a level are assembled. The tile set used here is `res://Tile Sets/TestTileSet.tres`.
 
 SandboxScene's _Player_ node is an instance of `res://Units/Player.tscn`. _Player_ has a script that inherits from `res://Scripts/Unit.gd`.
 
