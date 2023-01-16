@@ -15,7 +15,7 @@ Before using this boilerplate, you would need to be already somewhat familiar wi
 
 ## Boilerplate Features
 
-If you run the project straight out of the box, you can control the player through left/right arrow keys, while being able to jump with Z. If you fall off the stage, you just fall indefinitely.
+If you run the project straight out of the box, you can control the player through left/right arrow keys, while being able to jump with Z. You can pause with the Enter key. If you fall off the stage, you just fall indefinitely.
 
 ## Understanding the Assets
 
