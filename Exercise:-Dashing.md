@@ -162,10 +162,10 @@ There's an animation resource for dashing already prepared: `res://Graphics/Anim
 In `Player.gd`’s `dash()` function do the sprite swap if the unit is grounded:
 
     if unit_conditions[Constants.UnitCondition.IS_ON_GROUND]:
-        set_sprite("Dash")
+        set_sprite(Constants.SpriteClass.DASH)
 
 Finally, back in `Constants.gd`, locate the `UNIT_SPRITES` dictionary and the `UnitType.PLAYER` dictionary within, and add the following entry:
 
-    "Dash": [true, ["Dash"]],
+    SpriteClass.DASH: [true, ["Dash"]],
 
-`true` means this is an animation (as opposed to a static image) and the `["Dash"]` list are the child nodes of Player bound to the `"Dash"` sprite class.
+`true` means this is an animation (as opposed to a static image) and the `["Dash"]` list are the child nodes of Player bound to the `DASH` sprite class.
