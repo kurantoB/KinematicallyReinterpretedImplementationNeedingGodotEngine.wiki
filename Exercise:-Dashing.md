@@ -145,11 +145,11 @@ Replace the above block with all of the below:
 
 In `Unit.gd`, locate the check in `reset_current_action()` which determines whether`MOVING_STATUS` should be set to `IDLE`:
 
-    if not actions[scene.Constants.ActionType.MOVE]:
+    if not actions[Constants.ActionType.MOVE]:
 
 Add an additional check for `DASH`:
 
-    if not actions[scene.Constants.ActionType.MOVE] and not (Constants.UNIT_TYPE_ACTIONS[unit_type].find(Constants.ActionType.DASH) != -1 and actions[Constants.ActionType.DASH]):
+    if not actions[Constants.ActionType.MOVE] and not (Constants.UNIT_TYPE_ACTIONS[unit_type].find(Constants.ActionType.DASH) != -1 and actions[Constants.ActionType.DASH]):
 
 Now, you should be able to dash when you run the game. We're still missing the dash animation, so let's tackle that in the next section.
 
