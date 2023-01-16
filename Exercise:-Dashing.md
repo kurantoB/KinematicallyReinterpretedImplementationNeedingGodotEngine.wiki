@@ -166,6 +166,6 @@ In `Player.gd`’s `dash()` function do the sprite swap if the unit is grounded:
 
 Finally, back in `Constants.gd`, add `DASH` to the `SpriteClass` enum values. Locate the `UNIT_SPRITES` dictionary and the `UnitType.PLAYER` dictionary within, and add the following entry:
 
-    SpriteClass.DASH: [true, ["Dash"]],
+    SpriteClass.DASH: [true, ["Dash"]]
 
 `true` means this is an animation (as opposed to a static image) and the `["Dash"]` list are the child nodes of Player bound to the `DASH` sprite class.
