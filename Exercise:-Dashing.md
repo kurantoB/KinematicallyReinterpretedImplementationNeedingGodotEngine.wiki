@@ -168,4 +168,4 @@ Finally, back in `Constants.gd`, add `DASH` to the `SpriteClass` enum values. Lo
 
     SpriteClass.DASH: [true, ["Dash"]]
 
-`true` means this is an animation (as opposed to a static image) and the `["Dash"]` list are the child nodes of Player bound to the `DASH` sprite class.
+`true` means this is an animation (as opposed to a static image) and the `["Dash"]` list are the child nodes of _Player_ bound to the `DASH` sprite class.
