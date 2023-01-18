@@ -40,3 +40,5 @@ Let's try another example: the NPC starts moving 0.5 seconds in, then jumps at t
 `[["MOVE", "JUMP"], [0.5, 1.0]]`
 
 Next, let's take a look Action Duration Map. The field itself is pretty self-explanatory - it stores information on how long the NPC is supposed to hold a particular action (if applicable). Here, we see a single-entry dictionary where the `"MOVE"` action is mapped to `1`, meaning every time the NPC is configured to `MOVE`, it will do so for 1 second.
+
+So with everything configurable through `NPCUnit.gd` fields, what is the use of `NPCExample.gd`? Some behaviors that are specific to your unit type are just better off being coded. Here in `NPCExample.gd` you can see we are overriding `before_tick()`, in which we make the NPC face a random direction before doing its action sequence. `before_tick()` is called when the tick duration is up, and is designed to be overridden by unit-specific scripts.
