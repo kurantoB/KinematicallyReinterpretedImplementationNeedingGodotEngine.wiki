@@ -33,8 +33,10 @@ Action Sequence Map is a map of "action sequences" to their corresponding "weigh
 
 > To demonstrate how action sequence weights work, let's say you have another action sequence with a weight of `3`. The likelihood of an action sequence is equal to its weight divided by the sum of all weights. So in this case, the first action sequence has a 25% chance of being selected after each tick duration, and the second one a 75% chance.
 
-So how are action sequences defined? It's basically a size-2 array, the first element being an array of strings representing the `ActionType`s the NPC will do (in that order), the second element being an array of floats representing the timestamp of the defined actions (relative to the start time of the action sequence). So, an action sequence where the NPC simply starts moving from the get-go is defined like this:
+So how are action sequences defined? It's basically a size-2 array, the first element being an array of strings representing the `ActionType`s the NPC will do (in that order), the second element being an array of floats representing the timestamp of the defined actions (relative to the start time of the action sequence). So, using the example of our boilerplate, an action sequence where the NPC simply starts moving from the get-go is defined like this:
 `[["MOVE"], [0.0]]`
 
 Let's try another example: the NPC starts moving 0.5 seconds in, then jumps at the 1-second mark.
 `[["MOVE", "JUMP"], [0.5, 1.0]]`
+
+Next, let's take a look Action Duration Map. The field itself is pretty self-explanatory - it stores information on how long the NPC is supposed to hold a particular action (if applicable). Here, we see a single-entry dictionary where the `"MOVE"` action is mapped to `1`, meaning every time the NPC is configured to `MOVE`, it will do so for 1 second.
