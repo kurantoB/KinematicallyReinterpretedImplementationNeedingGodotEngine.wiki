@@ -42,3 +42,9 @@ Let's try another example: the NPC starts moving 0.5 seconds in, then jumps at t
 Next, let's take a look Action Duration Map. The field itself is pretty self-explanatory - it stores information on how long the NPC is supposed to hold a particular action (if applicable). Here, we see a single-entry dictionary where the `"MOVE"` action is mapped to `1`, meaning every time the NPC is configured to `MOVE`, it will do so for 1 second.
 
 So with everything configurable through `NPCUnit.gd` fields, what is the use of `NPCExample.gd`? Some behaviors that are specific to your unit type are just better off being coded. Here in `NPCExample.gd` you can see we are overriding `before_tick()`, in which we make the NPC face a random direction before doing its action sequence. `before_tick()` is called when the tick duration is up, and is designed to be overridden by unit-specific scripts.
+
+### Spawning
+
+Open `res://Scenes/SandboxScene.tscn`. _Scene_ has a new property Spawning (defined in `res://Scripts/GameScene.gd`) that allows you to configure map locations (in grid space) where specified unit types are spawned. The unit type must first be registered in the `UNIT_DIRECTORY` field of `GameScene.gd`.
+
+There is logic in this branch for respawning units after they have been deleted from the stage, but that isn't relevant in this scope. Simply put, the player can travel a distance of `Constants.SPAWN_DISTANCE` away, laterally, from the spawn location and the NPC (if deleted) will respawn.
