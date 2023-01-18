@@ -20,3 +20,11 @@ In this boilerplate, you can find this particular NPC's configurations in `res:/
 * `UNIT_TYPE_MOVE_SPEEDS`
 
 The scene corresponding to the NPC is `res://Units/NPC.tscn`. Like the Player scene, it consists of a base node with Sprites and AnimatedSprites as child nodes. Attached to the base node is `res://Scripts/Units/NPCExample.gd`, which inherits from `res://Scripts/Units/NPCUnit.gd`. The only thing to note at this point is that custom NPC unit scripts should inherit from `res://Scripts/Units/NPCUnit.gd`.
+
+### `NPCUnit` Fields
+
+Looking at the inspector for _NPC_, you'll see the Unit Type is set to `1`, which corresponds to `UnitType.NPC`.
+
+Tick Duration, Action Sequence Map, and Action Duration Map are where things get interesting.
+
+A timeline of NPC behavior can be broken into segments where an NPC is performing an action (which can also be instantaneous) and where they are idle. Tick Duration is the duration of idleness between actions. Since it is set to `2` here, the NPC waits for 2 seconds each time before they start moving.
