@@ -29,6 +29,12 @@ Tick Duration, Action Sequence Map, and Action Duration Map are where things get
 
 A timeline of NPC behavior can be broken into segments where an NPC is performing an action (which can also be instantaneous) and where they are idle. Tick Duration is the duration of idleness between actions. Since it is set to `2` here, the NPC waits for 2 seconds each time before they start moving again.
 
-When the "tick" duration is up, the NPC decides among a set of "action sequences" according to a given weight associated with each action sequence. In our boilerplate, there is only one action sequence, with a given weight of `1`.
+Action Sequence Map is a map of "action sequences" to their corresponding "weights". When the tick duration is up, the NPC decides among a set of "action sequences" according to a given weight associated with each action sequence. In our boilerplate, there is only one action sequence, with a given weight of `1`.
 
 > To demonstrate how action sequence weights work, let's say you have another action sequence with a weight of `3`. The likelihood of an action sequence is equal to its weight divided by the sum of all weights. So in this case, the first action sequence has a 25% chance of being selected after each tick duration, and the second one a 75% chance.
+
+So how are action sequences defined? It's basically a size-2 array, the first element being an array of strings representing the `ActionType`s the NPC will do (in that order), the second element being an array of floats representing the timestamp of the defined actions (relative to the start time of the action sequence). So, an action sequence where the NPC simply starts moving from the get-go is defined like this:
+`[["MOVE"], [0.0]]`
+
+Let's try another example: the NPC starts moving 0.5 seconds in, then jumps at the 1-second mark.
+`[["MOVE", "JUMP"], [0.5, 1.0]]`
