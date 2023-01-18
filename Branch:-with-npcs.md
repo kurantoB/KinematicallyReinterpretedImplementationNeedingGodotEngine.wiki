@@ -19,4 +19,4 @@ In this boilerplate, you can find this particular NPC's configurations in `res:/
 * `UNIT_SPRITES`
 * `UNIT_TYPE_MOVE_SPEEDS`
 
-The scene corresponding to the NPC is `res://Units/NPC.tscn`. Like the Player scene, it consists of a base node with Sprites and AnimatedSprites as child nodes. Attached to the base node is `res://Scripts/Units/NPCExample.gd`, which inherits from `res://Scripts/Units/NPC.gd`. The only thing to note at this point is that custom NPC unit scripts should inherit from `res://Scripts/Units/NPC.gd`.
+The scene corresponding to the NPC is `res://Units/NPC.tscn`. Like the Player scene, it consists of a base node with Sprites and AnimatedSprites as child nodes. Attached to the base node is `res://Scripts/Units/NPCExample.gd`, which inherits from `res://Scripts/Units/NPCUnit.gd`. The only thing to note at this point is that custom NPC unit scripts should inherit from `res://Scripts/Units/NPCUnit.gd`.
