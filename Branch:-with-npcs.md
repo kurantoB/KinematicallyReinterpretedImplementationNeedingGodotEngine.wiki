@@ -8,7 +8,9 @@ Here you will see an orange-colored NPC unit on the stage that walks in a random
 
 ## Configuring NPCs
 
-See [_Defining a Custom Unit_](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki#defining-a-custom-unit) for details on how to define custom units. In this boilerplate, you can find this particular NPC's configurations in `Constants.gd` attached to `UnitType.NPC`. Here is the list of configurations:
+See [_Defining a Custom Unit_](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki#defining-a-custom-unit).
+
+In this boilerplate, you can find this particular NPC's configurations in `Constants.gd` attached to `UnitType.NPC`. Here is the list of configurations:
 * `enum UnitType`
 * `UNIT_TYPE_ACTIONS`
 * `UNIT_TYPE_CURRENT_ACTIONS`
