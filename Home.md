@@ -1,4 +1,4 @@
-[![Click for video](https://img.youtube.com/vi/UVdqxB1lztM/0.jpg)](https://youtu.be/UVdqxB1lztM)
+[![Click for video](https://img.youtube.com/vi/NC1Qn8Au3L4/0.jpg)](https://youtu.be/NC1Qn8Au3L4)
 
 _Click for video_
 
