@@ -47,6 +47,6 @@ So with everything configurable through `NPCUnit.gd` fields, what is the use of 
 
 ### Spawning
 
-Open `res://Scenes/SandboxScene.tscn`. _Scene_ has a dictionary property Spawning (defined in `res://Scripts/GameScene.gd`) that allows you to configure map locations (in grid space) where specified unit types are spawned. The unit type must first be registered in the `UNIT_DIRECTORY` field of `GameScene.gd`. In the example entry `{ Vector2( 12,3 ): "NPC" }`, this means the a unit of type `NPC` is to spawn at position (12, 3) in grid space.
+Open `res://Scenes/SandboxScene.tscn`. _Scene_ has a dictionary property Spawning (defined in `res://Scripts/GameScene.gd`) that allows you to configure map locations (in grid space) where specified unit types are spawned. The unit type must first be registered in the `UNIT_DIRECTORY` field of `GameScene.gd`. In the example entry `{ Vector2( 12,3 ): "NPC" }`, this means that a unit of type `NPC` is to spawn at position (12, 3) in grid space.
 
 There is logic in this branch for respawning units after they have been deleted from the stage, but that isn't relevant to this scope. Simply put, the player can travel a distance of `Constants.SPAWN_DISTANCE` away, laterally, from the spawn location and the NPC (if deleted) will respawn.
