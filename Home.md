@@ -7,7 +7,7 @@ _Click for video_
 
 Kinematically Reinterpreted Implementation Needing Godot Engine (KRINGE for short) is a 2D platformer boilerplate for Godot that supports ramps and one-way platforms (known as "ledges" in the build).
 
-The bare-bones implementation is just a single scene and a single unit type which is the player, but you can clone the [`with-npcs`](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki/Branch:-with-npcs) branch for the included features. The [`with-npcs-hitbox`](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/tree/with-npcs-hitbox) branch lacks documentation, but it has all the NPC features of with-npcs, plus the building blocks for combat.
+The bare-bones implementation is just a single scene and a single unit type which is the player, but you can clone the [`with-npcs`](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/wiki/Branch:-with-npcs) branch for the included features. The [`with-npcs-hitbox`](https://github.com/kurantoB/KinematicallyReinterpretedImplementationNeedingGodotEngine/tree/with-npcs-hitbox) branch lacks documentation, but it has all the NPC features of `with-npcs` as well as the building blocks for combat.
 
 The boilerplate leaves room for you to build custom stages with your own assets, as well as customizing different unit types along with their associated behaviors and sprites.
 
